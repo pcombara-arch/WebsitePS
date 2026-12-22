@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RENTAL PS YB</title>
+<title>RENTAL PS YAZID BARA GAMING</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -452,7 +452,7 @@ select option{background:#091323;color:white}
 <!-- INTRO -->
 <div id="intro">
  <div class="intro-logo">
-  <h1>RENTAL PS YB</h1>
+  <h1>RENTAL PS YAZID BARA </h1>
   <p>PLAY • FUN • REPEAT</p>
  </div>
  <div class="loading"><span></span></div>
@@ -462,7 +462,7 @@ select option{background:#091323;color:white}
 
 <!-- HEADER -->
 <header class="topbar">
- <div class="brand">RENTAL PS <span>YB</span></div>
+ <div class="brand">RENTAL PS <span>YAZID BARA GAMING</span></div>
 
  <div>
   <button class="admin-button" id="adminButton" onclick="showLogin()">MODE ADMIN</button>
@@ -470,31 +470,24 @@ select option{background:#091323;color:white}
  </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
- <h1>RENTAL PS YB</h1>
- <p>Sistem informasi customer dan poin loyalitas Rental PS YB. Kumpulkan poin dan tukarkan dengan waktu bermain gratis!</p>
-</section>
-
 <!-- ANNOUNCEMENT -->
 <section class="announcement">
  <h3>📢 ANNOUNCEMENT</h3>
- <div class="reward">10 POIN = 1 JAM</div>
- <p>Kumpulkan poin dan tukarkan dengan jam bermain gratis.</p>
- <p>⚠️ Poin akan otomatis dikurangi dari saldo customer setelah penukaran berhasil.</p>
+ <div class="reward">KLASEMEN REWARD SEMENTARA!!!</div>
+ <p>Kumpulkan Jam Bemain Sebanyak Mungkin Untuk Mendapatkan REWARD</p>
+ <P>Daftarkan SEGERA!!! Nama Anda Ke Admin Kami</P>
 </section>
 
-<!-- STATISTIK -->
-<section class="stats">
- <div class="stat-card">
-  <small>TOTAL CUSTOMER</small>
-  <h2 id="totalCustomers">0</h2>
- </div>
+<section id="adminStats" class="stats admin-only">
+  <div class="stat-card">
+    <small>TOTAL CUSTOMER</small>
+    <h2 id="totalCustomers">0</h2>
+  </div>
 
- <div class="stat-card">
-  <small>TOTAL POIN CUSTOMER</small>
-  <h2 id="totalPoints">0</h2>
- </div>
+  <div class="stat-card">
+    <small>TOTAL JAM BERMAIN CUSTOMER</small>
+    <h2 id="totalHours">0</h2>
+  </div>
 </section>
 
 <!-- ADMIN: TAMBAH CUSTOMER -->
@@ -504,49 +497,41 @@ select option{background:#091323;color:white}
  <button class="add-btn" onclick="addCustomer()">TAMBAH CUSTOMER</button>
 </section>
 
-<!-- ADMIN: PENUKARAN -->
+<!-- ADMIN: input jam main -->
 <section id="adminExchangePanel" class="exchange-admin admin-only">
+  <h3>🎮 INPUT JAM BERMAIN CUSTOMER</h3>
 
- <h3>🎮 TUKAR POIN CUSTOMER</h3>
+  <label for="exchangeCustomer">Pilih Customer</label>
+  <select id="exchangeCustomer">
+    <option value="">-- Pilih Customer --</option>
+  </select>
 
- <p style="color:#a8c6e8;font-size:14px;margin-bottom:12px">
-  Pilih customer yang ingin menukarkan poinnya.
- </p>
+  <label for="exchangeAmount">Jumlah Jam Bermain</label>
+  <input
+    id="exchangeAmount"
+    type="number"
+    min="0.5"
+    step="0.5"
+    placeholder="Contoh: 2"
+    oninput="updateExchangePreview()"
+  >
 
- <label for="exchangeCustomer">Pilih Customer</label>
+  <div id="exchangePreview" class="exchange-info">
+    Pilih customer terlebih dahulu.
+  </div>
 
- <select id="exchangeCustomer" onchange="updateExchangePreview()">
-  <option value="">-- Pilih Customer --</option>
- </select>
+  <button class="exchange-btn" onclick="exchangePoints()">
+    SIMPAN JAM BERMAIN
+  </button>
 
- <label for="exchangeAmount">Jumlah Poin yang Ditukar</label>
-
- <input
-  id="exchangeAmount"
-  type="number"
-  min="10"
-  step="10"
-  placeholder="Contoh: 20"
-  oninput="updateExchangePreview()"
- >
-
- <div id="exchangePreview" class="exchange-info">
-  Pilih customer terlebih dahulu.
- </div>
-
- <button class="exchange-btn" onclick="exchangePoints()">
-  TUKARKAN POIN SEKARANG
- </button>
-
- <div style="margin-top:22px">
-  <h3>📜 RIWAYAT PENUKARAN</h3>
-  <div id="exchangeHistory"></div>
- </div>
-
+  <div style="margin-top:22px">
+    <h3>📜 RIWAYAT JAM BERMAIN</h3>
+    <div id="exchangeHistory"></div>
+  </div>
 </section>
 
 <!-- DAFTAR CUSTOMER -->
-<section id="listPanel" class="panel">
+<section id="listPanel" class="panel admin-only">
  <h3>👥 DAFTAR CUSTOMER</h3>
 
  <input
@@ -560,7 +545,7 @@ select option{background:#091323;color:white}
 
 <!-- LEADERBOARD -->
 <section class="leaderboard">
- <h3>🏆 LEADERBOARD PENUKARAN POIN TERBANYAK</h3>
+ <h3>🏆 LEADERBOARD JAM BERMAIN TERBANYAK!!!</h3>
  <div id="leaderboardList"></div>
 </section>
 
@@ -571,11 +556,35 @@ select option{background:#091323;color:white}
 
  <h2 id="detailName">Nama Customer</h2>
 
- <div class="point-display">
-  <small>SALDO POIN SAAT INI</small>
+<div class="point-display">
+  <small>TOTAL JAM BERMAIN</small>
   <h1 id="detailPoints">0</h1>
-  <small>POIN</small>
- </div>
+  <small>JAM</small>
+</div>
+
+<div id="detailAdminControls" class="admin-only">
+  <h3>➕ INPUT JAM BERMAIN</h3>
+
+  <input
+    id="customPoints"
+    type="number"
+    min="0.5"
+    step="0.5"
+    placeholder="Masukkan jumlah jam"
+  >
+
+  <button class="add-btn" onclick="addCustomPoints()">
+    TAMBAH JAM BERMAIN
+  </button>
+
+  <button class="delete-btn" onclick="deleteCustomer()">
+    HAPUS CUSTOMER
+  </button>
+</div>
+
+<p id="publicNotice" style="color:#91a6c3;text-align:center;margin-top:15px">
+  Hanya admin yang dapat mengubah jam bermain customer.
+</p>
 
  <!-- KONTROL ADMIN -->
  <div id="detailAdminControls" class="admin-only">
@@ -843,483 +852,429 @@ function updateMode(){
  document.getElementById("publicNotice").style.display=
   isAdmin?"none":"block";
 
+  document.getElementById("adminStats").style.display =
+    isAdmin ? "grid" : "none";
+
+document.getElementById("listPanel").style.display =
+    isAdmin ? "block" : "none";
+
  if(isAdmin){
   renderExchangeCustomerOptions();
   renderExchangeHistory();
+
+  // Statistik hanya terlihat oleh Admin
+document.getElementById("adminStats").style.display =
+ isAdmin ? "grid" : "none";
+
+// Daftar customer hanya terlihat oleh Admin
+document.getElementById("listPanel").style.display =
+ isAdmin ? "block" : "none";
+
  }
 
 }
 
 /* TAMBAH CUSTOMER */
-async function addCustomer(){
-
- if(!isAdmin)return;
-
- const input=document.getElementById("newCustomerName");
- const name=input.value.trim();
-
- if(!name){
-  alert("Masukkan nama customer!");
-  return;
- }
-
- if(customers.some(c=>c.name.toLowerCase()===name.toLowerCase())){
-  alert("Nama customer sudah terdaftar!");
-  return;
- }
-
- customers.push({
-  id:Date.now().toString()+Math.random().toString(16).slice(2),
-  name:name,
-  points:0
- });
-
- input.value="";
-
- await saveData();
- renderAll();
-
-}
-
-/* TAMPILKAN CUSTOMER */
-function renderCustomers(){
-
- const list=document.getElementById("customerList");
- const query=document.getElementById("searchInput").value.toLowerCase();
-
- const filtered=customers.filter(c=>
-  c.name.toLowerCase().includes(query)
- );
-
- list.innerHTML="";
-
- if(filtered.length===0){
-  list.innerHTML='<div class="empty">Belum ada customer yang ditemukan.</div>';
-  return;
- }
-
- filtered.forEach(customer=>{
-
-  const card=document.createElement("div");
-  card.className="customer";
-
-  const name=document.createElement("strong");
-  name.textContent=customer.name;
-
-  const points=document.createElement("small");
-  points.textContent=customer.points+" POIN";
-
-  card.append(name,points);
-
-  card.onclick=()=>openCustomer(customer.id);
-
-  list.appendChild(card);
-
- });
-
-}
-
-/* BUKA DETAIL */
-function openCustomer(id){
-
- selectedCustomerId=id;
-
- document.getElementById("listPanel").style.display="none";
- document.getElementById("detailPanel").style.display="block";
-
- updateDetail();
-
-}
-
-/* UPDATE DETAIL */
-function updateDetail(){
-
- const customer=customers.find(c=>
-  String(c.id)===String(selectedCustomerId)
- );
-
- if(!customer)return;
-
- document.getElementById("detailName").textContent=customer.name;
- document.getElementById("detailPoints").textContent=customer.points;
-
- document.getElementById("detailAdminControls").style.display=
-  isAdmin?"block":"none";
-
- document.getElementById("publicNotice").style.display=
-  isAdmin?"none":"block";
-
-}
-
-/* KEMBALI */
-function backToList(){
-
- selectedCustomerId=null;
-
- document.getElementById("detailPanel").style.display="none";
- document.getElementById("listPanel").style.display="block";
-
-}
-
-/* TAMBAH POIN */
-async function addPoints(amount){
-
- if(!isAdmin)return;
-
- const customer=customers.find(c=>
-  String(c.id)===String(selectedCustomerId)
- );
-
- if(!customer)return;
-
- customer.points+=amount;
-
- await saveData();
- updateDetail();
- renderAll();
-
-}
-
-/* TAMBAH POIN BEBAS */
-function addCustomPoints(){
-
- if(!isAdmin)return;
-
- const amount=Number(document.getElementById("customPoints").value);
-
- if(!Number.isInteger(amount)||amount<=0){
-  alert("Masukkan jumlah poin yang valid.");
-  return;
- }
-
- addPoints(amount);
-
- document.getElementById("customPoints").value="";
-
-}
-
-/* HAPUS CUSTOMER + RIWAYAT PENUKARAN */
-async function deleteCustomer(){
-
- if(!isAdmin)return;
-
- const customer=customers.find(c=>
-  String(c.id)===String(selectedCustomerId)
- );
-
- if(!customer)return;
-
- if(!confirm(
-  "Yakin ingin menghapus "+customer.name+
-  " beserta seluruh riwayat penukarannya?"
- ))return;
-
- // Hapus customer
- customers=customers.filter(c=>
-  String(c.id)!==String(customer.id)
- );
-
- // Hapus seluruh riwayat penukarannya
- exchangeHistory=exchangeHistory.filter(record=>
-  String(record.customerId)!==String(customer.id)
- );
-
- // Simpan perubahan ke Firebase
- await saveData();
-
- backToList();
- renderAll();
-
- alert("Customer dan seluruh riwayat penukarannya berhasil dihapus!");
-}
-
-/* DROPDOWN CUSTOMER */
-function renderExchangeCustomerOptions(){
-
- const select=document.getElementById("exchangeCustomer");
-
- const previous=String(select.value||"");
-
- select.innerHTML="";
-
- const defaultOption=document.createElement("option");
-
- defaultOption.value="";
- defaultOption.textContent="-- Pilih Customer --";
-
- select.appendChild(defaultOption);
-
- customers.forEach(customer=>{
-
-  const option=document.createElement("option");
-
-  option.value=String(customer.id);
-  option.textContent=customer.name+" ("+customer.points+" poin)";
-
-  select.appendChild(option);
-
- });
-
- if(customers.some(c=>String(c.id)===previous)){
-  select.value=previous;
- }else{
-  select.value="";
- }
-
- updateExchangePreview();
-
-}
-
-/* PREVIEW PENUKARAN */
-function updateExchangePreview(){
-
- const select=document.getElementById("exchangeCustomer");
-
- const customerId=String(select.value||"");
-
- const amount=Number(document.getElementById("exchangeAmount").value);
-
- const customer=customers.find(c=>
-  String(c.id)===customerId
- );
-
- const preview=document.getElementById("exchangePreview");
-
- if(!customer){
-  preview.textContent="Pilih customer terlebih dahulu.";
-  return;
- }
-
- if(!document.getElementById("exchangeAmount").value){
-  preview.textContent="Saldo customer: "+customer.points+" poin.";
-  return;
- }
-
- if(!Number.isInteger(amount)||amount<10||amount%10!==0){
-  preview.textContent="Jumlah poin harus kelipatan 10 dan minimal 10.";
-  return;
- }
-
- if(amount>customer.points){
-  preview.textContent="Poin customer tidak mencukupi. Saldo: "+customer.points+" poin.";
-  return;
- }
-
- preview.textContent=amount+" poin = "+(amount/10)+" jam bermain.";
-
-}
-
-/* TUKAR POIN */
-async function exchangePoints(){
-
- if(!isAdmin){
-  alert("Hanya admin yang dapat menukarkan poin.");
-  return;
- }
-
- const select=document.getElementById("exchangeCustomer");
-
- const customerId=String(select.value||"");
-
- const amount=Number(document.getElementById("exchangeAmount").value);
-
- const customer=customers.find(c=>
-  String(c.id)===customerId
- );
-
- if(!customer){
-  alert("Pilih customer terlebih dahulu.");
-  select.focus();
-  return;
- }
-
- if(!Number.isInteger(amount)||amount<10||amount%10!==0){
-  alert("Jumlah penukaran harus kelipatan 10 dan minimal 10 poin.");
-  return;
- }
-
- if(amount>customer.points){
-  alert("Poin customer tidak mencukupi! Saldo saat ini: "+customer.points+" poin.");
-  return;
- }
-
- const hours=amount/10;
-
- if(!confirm(
-  "Tukarkan "+amount+" poin milik "+customer.name+
-  " menjadi "+hours+" jam bermain?"
- ))return;
-
- customer.points-=amount;
-
- exchangeHistory.push({
-
-  id:Date.now().toString()+Math.random().toString(16).slice(2),
-
-  customerId:String(customer.id),
-
-  customerName:customer.name,
-
-  points:amount,
-
-  hours:hours,
-
-  date:new Date().toLocaleString("id-ID")
-
- });
-
- document.getElementById("exchangeAmount").value="";
-
- await saveData();
-
- renderAll();
-
- renderExchangeCustomerOptions();
- renderExchangeHistory();
-
- if(String(selectedCustomerId)===String(customer.id)){
-  updateDetail();
- }
-
- alert("Berhasil! "+hours+" jam bermain berhasil ditukarkan.");
-
-}
-
-/* RIWAYAT PENUKARAN */
-function renderExchangeHistory(){
-
- const box=document.getElementById("exchangeHistory");
-
- if(!box)return;
-
- box.innerHTML="";
-
- const records=[...exchangeHistory].reverse();
-
- if(records.length===0){
-  box.innerHTML='<div class="empty">Belum ada riwayat penukaran.</div>';
-  return;
- }
-
- records.forEach(record=>{
-
-  const item=document.createElement("div");
-
-  item.className="history-item";
-
-  item.textContent=
-   record.date+" — "+record.customerName+
-   " menukar "+record.points+" poin menjadi "+record.hours+" jam.";
-
-  box.appendChild(item);
-
- });
-
-}
-
-/* LEADERBOARD */
-function renderLeaderboard(){
-
- const box=document.getElementById("leaderboardList");
-
- box.innerHTML="";
-
- const totals={};
-
-exchangeHistory.forEach(record=>{
-
-  // Jangan tampilkan customer yang sudah dihapus
-  const masihAda = customers.some(c =>
-    String(c.id) === String(record.customerId)
-  );
-
-  if(!masihAda) return;
-
-  const id=String(record.customerId);
-
-  if(!totals[id]){
-    totals[id]={
-      name:record.customerName,
-      points:0,
-      hours:0
-    };
+async function addCustomer() {
+  if (!isAdmin) return;
+
+  const input = document.getElementById("newCustomerName");
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("Masukkan nama customer!");
+    return;
   }
 
-  totals[id].points+=Number(record.points)||0;
-  totals[id].hours+=Number(record.hours)||0;
+  if (customers.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+    alert("Nama customer sudah terdaftar!");
+    return;
+  }
 
-});
+  customers.push({
+    id: Date.now().toString() + Math.random().toString(16).slice(2),
+    name: name,
+    hours: 0
+  });
 
- const ranking=Object.values(totals).sort((a,b)=>
-  b.points-a.points
- );
-
- if(ranking.length===0){
-  box.innerHTML='<div class="empty">Belum ada penukaran poin.</div>';
-  return;
- }
-
- ranking.forEach((person,index)=>{
-
-  const row=document.createElement("div");
-  row.className="rank-item";
-
-  const left=document.createElement("div");
-  left.className="rank-left";
-
-  const medal=document.createElement("div");
-  medal.className="rank-number";
-  medal.textContent=["🥇","🥈","🥉"][index]||("#"+(index+1));
-
-  const info=document.createElement("div");
-
-  const name=document.createElement("div");
-  name.className="rank-name";
-  name.textContent=person.name;
-
-  const sub=document.createElement("div");
-  sub.className="rank-sub";
-  sub.textContent=person.hours+" jam berhasil ditukar";
-
-  info.append(name,sub);
-  left.append(medal,info);
-
-  const points=document.createElement("div");
-  points.className="rank-points";
-  points.textContent=person.points.toLocaleString("id-ID")+" poin";
-
-  row.append(left,points);
-
-  box.appendChild(row);
-
- });
-
+  input.value = "";
+  await saveData();
+  renderAll();
 }
 
-/* STATISTIK */
-function renderStats(){
 
- document.getElementById("totalCustomers").textContent=customers.length;
+/* TAMPILKAN CUSTOMER */
+function renderCustomers() {
+  const list = document.getElementById("customerList");
+  const query = document.getElementById("searchInput").value.toLowerCase();
 
- document.getElementById("totalPoints").textContent=
-  customers.reduce((sum,c)=>
-   sum+(Number(c.points)||0),0
-  ).toLocaleString("id-ID");
+  const filtered = customers.filter(c =>
+    c.name.toLowerCase().includes(query)
+  );
 
+  list.innerHTML = "";
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty">Belum ada customer.</div>';
+    return;
+  }
+
+  filtered.forEach(customer => {
+    const card = document.createElement("div");
+    card.className = "customer";
+
+    const name = document.createElement("strong");
+    name.textContent = customer.name;
+
+    const hours = document.createElement("small");
+    hours.textContent = (Number(customer.hours) || 0) + " JAM BERMAIN";
+
+    card.append(name, hours);
+    card.onclick = () => openCustomer(customer.id);
+
+    list.appendChild(card);
+  });
 }
 
-/* RENDER SEMUA */
-function renderAll(){
 
- renderCustomers();
- renderStats();
- renderLeaderboard();
+/* BUKA DETAIL */
+function openCustomer(id) {
+  selectedCustomerId = id;
 
- if(isAdmin){
+  document.getElementById("listPanel").style.display = "none";
+  document.getElementById("detailPanel").style.display = "block";
+
+  updateDetail();
+}
+
+
+/* UPDATE DETAIL */
+function updateDetail() {
+  const customer = customers.find(c =>
+    String(c.id) === String(selectedCustomerId)
+  );
+
+  if (!customer) return;
+
+  document.getElementById("detailName").textContent = customer.name;
+  document.getElementById("detailPoints").textContent =
+    Number(customer.hours) || 0;
+
+  document.getElementById("detailAdminControls").style.display =
+    isAdmin ? "block" : "none";
+
+  document.getElementById("publicNotice").style.display =
+    isAdmin ? "none" : "block";
+}
+
+
+/* KEMBALI */
+function backToList() {
+  selectedCustomerId = null;
+
+  document.getElementById("detailPanel").style.display = "none";
+  document.getElementById("listPanel").style.display =
+    isAdmin ? "block" : "none";
+}
+
+
+/* TAMBAH JAM BERMAIN */
+async function addPoints(amount) {
+  if (!isAdmin) return;
+
+  const customer = customers.find(c =>
+    String(c.id) === String(selectedCustomerId)
+  );
+
+  if (!customer) return;
+
+  customer.hours = (Number(customer.hours) || 0) + Number(amount);
+
+  await saveData();
+  updateDetail();
+  renderAll();
+}
+
+
+/* INPUT JAM BEBAS */
+async function addCustomPoints() {
+  if (!isAdmin) return;
+
+  const input = document.getElementById("customPoints");
+  const amount = Number(input.value);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Masukkan jumlah jam yang valid.");
+    return;
+  }
+
+  await addPoints(amount);
+  input.value = "";
+}
+
+
+/* HAPUS CUSTOMER DAN RIWAYAT */
+async function deleteCustomer() {
+  if (!isAdmin) return;
+
+  const customer = customers.find(c =>
+    String(c.id) === String(selectedCustomerId)
+  );
+
+  if (!customer) return;
+
+  if (!confirm(
+    "Yakin ingin menghapus " + customer.name +
+    " beserta seluruh riwayat jam bermainnya?"
+  )) return;
+
+  customers = customers.filter(c =>
+    String(c.id) !== String(customer.id)
+  );
+
+  exchangeHistory = exchangeHistory.filter(record =>
+    String(record.customerId) !== String(customer.id)
+  );
+
+  await saveData();
+
+  backToList();
+  renderAll();
+
+  alert("Customer berhasil dihapus!");
+}
+
+
+/* DROPDOWN CUSTOMER */
+function renderExchangeCustomerOptions() {
+  const select = document.getElementById("exchangeCustomer");
+  const previous = String(select.value || "");
+
+  select.innerHTML = "";
+
+  const defaultOption = document.createElement("option");
+  defaultOption.value = "";
+  defaultOption.textContent = "-- Pilih Customer --";
+  select.appendChild(defaultOption);
+
+  customers.forEach(customer => {
+    const option = document.createElement("option");
+
+    option.value = String(customer.id);
+    option.textContent = customer.name +
+      " (" + (Number(customer.hours) || 0) + " jam)";
+
+    select.appendChild(option);
+  });
+
+  if (customers.some(c => String(c.id) === previous)) {
+    select.value = previous;
+  }
+
+  updateExchangePreview();
+}
+
+
+/* PREVIEW JAM */
+function updateExchangePreview() {
+  const customerId = String(
+    document.getElementById("exchangeCustomer").value || ""
+  );
+
+  const amountInput = document.getElementById("exchangeAmount");
+  const amount = Number(amountInput.value);
+
+  const customer = customers.find(c =>
+    String(c.id) === customerId
+  );
+
+  const preview = document.getElementById("exchangePreview");
+
+  if (!customer) {
+    preview.textContent = "Pilih customer terlebih dahulu.";
+    return;
+  }
+
+  if (!amountInput.value) {
+    preview.textContent =
+      "Total jam bermain saat ini: " +
+      (Number(customer.hours) || 0) + " jam.";
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    preview.textContent = "Masukkan jumlah jam yang valid.";
+    return;
+  }
+
+  preview.textContent =
+    "Saldo sekarang: " + (Number(customer.hours) || 0) +
+    " jam. Setelah input: " +
+    ((Number(customer.hours) || 0) + amount) + " jam.";
+}
+
+
+/* SIMPAN JAM BERMAIN */
+async function exchangePoints() {
+  if (!isAdmin) {
+    alert("Hanya admin yang dapat menginput jam bermain.");
+    return;
+  }
+
+  const customerId = String(
+    document.getElementById("exchangeCustomer").value || ""
+  );
+
+  const amountInput = document.getElementById("exchangeAmount");
+  const amount = Number(amountInput.value);
+
+  const customer = customers.find(c =>
+    String(c.id) === customerId
+  );
+
+  if (!customer) {
+    alert("Pilih customer terlebih dahulu.");
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Masukkan jumlah jam yang valid.");
+    return;
+  }
+
+  if (!confirm(
+    "Tambahkan " + amount + " jam bermain untuk " +
+    customer.name + "?"
+  )) return;
+
+  customer.hours = (Number(customer.hours) || 0) + amount;
+
+  exchangeHistory.push({
+    id: Date.now().toString() + Math.random().toString(16).slice(2),
+    customerId: String(customer.id),
+    customerName: customer.name,
+    hours: amount,
+    date: new Date().toLocaleString("id-ID")
+  });
+
+  amountInput.value = "";
+
+  const saved = await saveData();
+
+  if (!saved) return;
+
+  renderAll();
   renderExchangeCustomerOptions();
   renderExchangeHistory();
- }
 
+  alert("Berhasil menambahkan " + amount + " jam bermain!");
+}
+
+
+/* RIWAYAT JAM BERMAIN */
+function renderExchangeHistory() {
+  const box = document.getElementById("exchangeHistory");
+
+  if (!box) return;
+
+  box.innerHTML = "";
+
+  const records = [...exchangeHistory].reverse();
+
+  if (records.length === 0) {
+    box.innerHTML =
+      '<div class="empty">Belum ada riwayat jam bermain.</div>';
+    return;
+  }
+
+  records.forEach(record => {
+    const item = document.createElement("div");
+    item.className = "history-item";
+
+    item.textContent =
+      record.date + " — " + record.customerName +
+      " mendapatkan " + record.hours + " jam bermain.";
+
+    box.appendChild(item);
+  });
+}
+
+
+/* LEADERBOARD */
+function renderLeaderboard() {
+  const box = document.getElementById("leaderboardList");
+  box.innerHTML = "";
+
+  const ranking = customers
+    .map(customer => ({
+      name: customer.name,
+      hours: Number(customer.hours) || 0
+    }))
+    .sort((a, b) => b.hours - a.hours);
+
+  if (ranking.length === 0) {
+    box.innerHTML =
+      '<div class="empty">Belum ada customer.</div>';
+    return;
+  }
+
+  ranking.forEach((person, index) => {
+    const row = document.createElement("div");
+    row.className = "rank-item";
+
+    const left = document.createElement("div");
+    left.className = "rank-left";
+
+    const medal = document.createElement("div");
+    medal.className = "rank-number";
+    medal.textContent =
+      ["🥇", "🥈", "🥉"][index] || ("#" + (index + 1));
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("div");
+    name.className = "rank-name";
+    name.textContent = person.name;
+
+    const sub = document.createElement("div");
+    sub.className = "rank-sub";
+    sub.textContent = "Total jam bermain";
+
+    info.append(name, sub);
+    left.append(medal, info);
+
+    const hours = document.createElement("div");
+    hours.className = "rank-points";
+    hours.textContent = person.hours + " JAM";
+
+    row.append(left, hours);
+    box.appendChild(row);
+  });
+}
+
+
+/* STATISTIK */
+function renderStats() {
+  document.getElementById("totalCustomers").textContent =
+    customers.length;
+
+  document.getElementById("totalHours").textContent =
+    customers.reduce((sum, c) =>
+      sum + (Number(c.hours) || 0), 0
+    ).toLocaleString("id-ID");
+}
+
+
+/* RENDER SEMUA */
+function renderAll() {
+  renderCustomers();
+  renderStats();
+  renderLeaderboard();
+
+  if (isAdmin) {
+    renderExchangeCustomerOptions();
+    renderExchangeHistory();
+  }
 }
 
 /* LOGO GAME MELAYANG */
