@@ -998,7 +998,7 @@ function addCustomPoints(){
 
 }
 
-/* HAPUS CUSTOMER */
+/* HAPUS CUSTOMER + RIWAYAT PENUKARAN */
 async function deleteCustomer(){
 
  if(!isAdmin)return;
@@ -1009,17 +1009,28 @@ async function deleteCustomer(){
 
  if(!customer)return;
 
- if(!confirm("Yakin ingin menghapus customer "+customer.name+"?"))return;
+ if(!confirm(
+  "Yakin ingin menghapus "+customer.name+
+  " beserta seluruh riwayat penukarannya?"
+ ))return;
 
+ // Hapus customer
  customers=customers.filter(c=>
-  String(c.id)!==String(selectedCustomerId)
+  String(c.id)!==String(customer.id)
  );
 
+ // Hapus seluruh riwayat penukarannya
+ exchangeHistory=exchangeHistory.filter(record=>
+  String(record.customerId)!==String(customer.id)
+ );
+
+ // Simpan perubahan ke Firebase
  await saveData();
 
  backToList();
  renderAll();
 
+ alert("Customer dan seluruh riwayat penukarannya berhasil dihapus!");
 }
 
 /* DROPDOWN CUSTOMER */
@@ -1215,22 +1226,29 @@ function renderLeaderboard(){
 
  const totals={};
 
- exchangeHistory.forEach(record=>{
+exchangeHistory.forEach(record=>{
+
+  // Jangan tampilkan customer yang sudah dihapus
+  const masihAda = customers.some(c =>
+    String(c.id) === String(record.customerId)
+  );
+
+  if(!masihAda) return;
 
   const id=String(record.customerId);
 
   if(!totals[id]){
-   totals[id]={
-    name:record.customerName,
-    points:0,
-    hours:0
-   };
+    totals[id]={
+      name:record.customerName,
+      points:0,
+      hours:0
+    };
   }
 
   totals[id].points+=Number(record.points)||0;
   totals[id].hours+=Number(record.hours)||0;
 
- });
+});
 
  const ranking=Object.values(totals).sort((a,b)=>
   b.points-a.points
