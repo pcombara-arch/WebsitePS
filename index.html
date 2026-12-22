@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RENTAL PS YB</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#080d18;
+ color:white;
+ min-height:100vh;
+}
+
+.container{max-width:1100px;margin:auto;padding:24px}
+
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:10px;
+ padding:12px 16px;
+ font-weight:bold;
+}
+
+button:hover{filter:brightness(1.15)}
+
+input,select{
+ width:100%;
+ padding:13px;
+ background:#091323;
+ border:1px solid #314968;
+ border-radius:10px;
+ color:white;
+ margin:8px 0;
+}
+
+select option{background:#091323;color:white}
+
+/* INTRO */
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:radial-gradient(circle,#12366b,#050914 70%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ transition:opacity 1s,visibility 1s;
+}
+
+#intro.hide{opacity:0;visibility:hidden}
+
+.intro-logo{
+ text-align:center;
+ animation:floating 3s infinite ease-in-out;
+}
+
+.intro-logo h1{
+ font-size:clamp(35px,8vw,80px);
+ color:white;
+ letter-spacing:4px;
+ text-shadow:0 0 15px #1685ff,0 0 45px #1685ff;
+ animation:rotating 5s infinite ease-in-out;
+}
+
+.intro-logo p{
+ color:#70bdff;
+ letter-spacing:6px;
+ margin-top:15px;
+}
+
+.loading{
+ width:200px;
+ height:5px;
+ background:#26344c;
+ margin-top:45px;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+.loading span{
+ display:block;
+ height:100%;
+ width:0;
+ background:#1685ff;
+ animation:load 3s forwards;
+}
+
+@keyframes floating{
+ 50%{transform:translateY(-18px)}
+}
+
+@keyframes rotating{
+ 50%{transform:perspective(600px) rotateY(15deg)}
+}
+
+@keyframes load{
+ to{width:100%}
+}
+
+/* HEADER */
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:25px;
+}
+
+.brand{font-size:24px;font-weight:900}
+.brand span{color:#2794ff}
+
+.admin-button{
+ background:#183c69;
+ color:white;
+ border:1px solid #348bdf;
+}
+
+.logout-button{
+ background:#53202a;
+ color:#ffabb4;
+}
+
+/* CONTENT */
+.hero{
+ background:linear-gradient(120deg,#12356c,#101b32);
+ border:1px solid #244b7c;
+ border-radius:18px;
+ padding:28px;
+ margin-bottom:20px;
+}
+
+.hero h1{font-size:30px;margin-bottom:10px}
+.hero p{color:#b7cce8;line-height:1.6}
+
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+ margin-bottom:20px;
+}
+
+.stat-card,.panel,.leaderboard{
+ background:#111c30;
+ border:1px solid #263b59;
+ border-radius:15px;
+ padding:20px;
+ margin-bottom:20px;
+}
+
+.stat-card small{color:#91a6c3}
+
+.stat-card h2{
+ color:#43a5ff;
+ font-size:30px;
+ margin-top:10px;
+}
+
+.panel h3,.leaderboard h3{margin-bottom:16px}
+
+.add-btn{
+ width:100%;
+ background:#1678ec;
+ color:white;
+}
+
+.customer-list{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+
+.customer{
+ background:#0b1729;
+ border:1px solid #2b405f;
+ border-radius:13px;
+ padding:17px;
+ cursor:pointer;
+}
+
+.customer:hover{border-color:#2794ff}
+
+.customer strong{
+ display:block;
+ margin-bottom:10px;
+}
+
+.customer small{
+ color:#48aaff;
+ font-weight:bold;
+}
+
+.empty{
+ color:#8293ab;
+ text-align:center;
+ padding:25px;
+ grid-column:1/-1;
+}
+
+/* ANNOUNCEMENT */
+.announcement{
+ background:linear-gradient(120deg,#713f12,#422006);
+ border:1px solid #e9a23b;
+ border-radius:15px;
+ padding:22px;
+ margin-bottom:22px;
+}
+
+.announcement h3{
+ color:#fbbf24;
+ margin-bottom:12px;
+}
+
+.announcement .reward{
+ font-size:30px;
+ font-weight:900;
+ margin:10px 0;
+}
+
+.announcement p{
+ color:#fde68a;
+ line-height:1.6;
+}
+
+/* LEADERBOARD */
+.rank-item{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ background:#0b1729;
+ padding:15px;
+ border-radius:12px;
+ margin-bottom:10px;
+ border:1px solid #263b59;
+}
+
+.rank-left{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.rank-number{font-size:23px}
+.rank-name{font-weight:bold}
+
+.rank-sub{
+ font-size:12px;
+ color:#8da4c2;
+ margin-top:5px;
+}
+
+.rank-points{
+ color:#48aaff;
+ font-weight:bold;
+ text-align:right;
+}
+
+/* ADMIN */
+.admin-only{display:none}
+
+.exchange-admin{
+ background:linear-gradient(135deg,#102b4d,#101c30);
+ border:1px solid #2874b8;
+ border-radius:15px;
+ padding:22px;
+ margin-bottom:20px;
+}
+
+.exchange-admin h3{
+ color:#54b5ff;
+ margin-bottom:15px;
+}
+
+.exchange-info{
+ color:#4ade80;
+ margin:12px 0;
+ font-weight:bold;
+ line-height:1.5;
+}
+
+.exchange-btn{
+ width:100%;
+ background:#15803d;
+ color:white;
+ margin-top:8px;
+}
+
+.history-item{
+ padding:13px;
+ border-bottom:1px solid #263b59;
+ color:#cbd5e1;
+ font-size:13px;
+ line-height:1.7;
+}
+
+/* DETAIL */
+#detailPanel{display:none}
+
+.back-btn{
+ background:#253750;
+ color:white;
+ margin-bottom:15px;
+}
+
+.point-display{
+ text-align:center;
+ padding:25px;
+ background:linear-gradient(135deg,#102c53,#0c1930);
+ border:1px solid #28548b;
+ border-radius:16px;
+ margin:20px 0;
+}
+
+.point-display h1{
+ font-size:55px;
+ color:#42a5ff;
+ margin:10px 0;
+}
+
+.point-buttons{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin:18px 0;
+}
+
+.point-buttons button{
+ background:#153b68;
+ color:#70bcff;
+ border:1px solid #2862a1;
+ font-size:18px;
+ padding:17px 5px;
+}
+
+.delete-btn{
+ background:#571e2b;
+ color:#ff9ba8;
+ width:100%;
+ margin-top:12px;
+}
+
+/* LOGIN */
+#loginModal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000b;
+ z-index:10000;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.login-box{
+ background:#111c30;
+ border:1px solid #348bdf;
+ border-radius:18px;
+ padding:25px;
+ width:100%;
+ max-width:380px;
+}
+
+.login-box h2{margin-bottom:10px}
+
+.login-box p{
+ color:#91a6c3;
+ margin-bottom:15px;
+ font-size:14px;
+}
+
+.login-actions{
+ display:flex;
+ gap:10px;
+}
+
+.login-actions button{flex:1}
+
+.cancel-btn{
+ background:#253750;
+ color:white;
+}
+
+.login-error{
+ color:#ff7373;
+ font-size:13px;
+ margin-bottom:10px;
+ display:none;
+}
+
+.footer{
+ text-align:center;
+ color:#64748b;
+ padding:25px;
+ font-size:12px;
+}
+
+@media(max-width:600px){
+ .container{padding:15px}
+ .customer-list{grid-template-columns:1fr}
+ .hero h1{font-size:25px}
+ .stats{gap:10px}
+ .stat-card{padding:15px}
+}
+
+/* LOGO GAME BERTERBANGAN */
+#gameBackground{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:0;
+}
+
+.floating-game-logo{
+ position:absolute;
+ width:75px;
+ height:75px;
+ object-fit:contain;
+ opacity:.16;
+ animation:floatLogo linear infinite;
+ filter:drop-shadow(0 0 10px #1685ff);
+}
+
+@keyframes floatLogo{
+ 0%{
+  transform:translateY(110vh) rotate(0deg);
+ }
+ 100%{
+  transform:translateY(-150px) rotate(360deg);
+ }
+}
+
+/* Konten tetap di atas logo */
+.container{
+ position:relative;
+ z-index:1;
+}
+
+</style>
+</head>
+
+<body>
+
+    <div id="gameBackground"></div>
+
+<!-- INTRO -->
+<div id="intro">
+ <div class="intro-logo">
+  <h1>RENTAL PS YB</h1>
+  <p>PLAY • FUN • REPEAT</p>
+ </div>
+ <div class="loading"><span></span></div>
+</div>
+
+<div class="container">
+
+<!-- HEADER -->
+<header class="topbar">
+ <div class="brand">RENTAL PS <span>YB</span></div>
+
+ <div>
+  <button class="admin-button" id="adminButton" onclick="showLogin()">MODE ADMIN</button>
+  <button class="logout-button" id="logoutButton" onclick="logout()" style="display:none">LOGOUT</button>
+ </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+ <h1>RENTAL PS YB</h1>
+ <p>Sistem informasi customer dan poin loyalitas Rental PS YB. Kumpulkan poin dan tukarkan dengan waktu bermain gratis!</p>
+</section>
+
+<!-- ANNOUNCEMENT -->
+<section class="announcement">
+ <h3>📢 ANNOUNCEMENT</h3>
+ <div class="reward">10 POIN = 1 JAM</div>
+ <p>Kumpulkan poin dan tukarkan dengan jam bermain gratis.</p>
+ <p>⚠️ Poin akan otomatis dikurangi dari saldo customer setelah penukaran berhasil.</p>
+</section>
+
+<!-- STATISTIK -->
+<section class="stats">
+ <div class="stat-card">
+  <small>TOTAL CUSTOMER</small>
+  <h2 id="totalCustomers">0</h2>
+ </div>
+
+ <div class="stat-card">
+  <small>TOTAL POIN CUSTOMER</small>
+  <h2 id="totalPoints">0</h2>
+ </div>
+</section>
+
+<!-- ADMIN: TAMBAH CUSTOMER -->
+<section id="adminAddPanel" class="panel admin-only">
+ <h3>➕ TAMBAH CUSTOMER BARU</h3>
+ <input id="newCustomerName" placeholder="Nama customer">
+ <button class="add-btn" onclick="addCustomer()">TAMBAH CUSTOMER</button>
+</section>
+
+<!-- ADMIN: PENUKARAN -->
+<section id="adminExchangePanel" class="exchange-admin admin-only">
+
+ <h3>🎮 TUKAR POIN CUSTOMER</h3>
+
+ <p style="color:#a8c6e8;font-size:14px;margin-bottom:12px">
+  Pilih customer yang ingin menukarkan poinnya.
+ </p>
+
+ <label for="exchangeCustomer">Pilih Customer</label>
+
+ <select id="exchangeCustomer" onchange="updateExchangePreview()">
+  <option value="">-- Pilih Customer --</option>
+ </select>
+
+ <label for="exchangeAmount">Jumlah Poin yang Ditukar</label>
+
+ <input
+  id="exchangeAmount"
+  type="number"
+  min="10"
+  step="10"
+  placeholder="Contoh: 20"
+  oninput="updateExchangePreview()"
+ >
+
+ <div id="exchangePreview" class="exchange-info">
+  Pilih customer terlebih dahulu.
+ </div>
+
+ <button class="exchange-btn" onclick="exchangePoints()">
+  TUKARKAN POIN SEKARANG
+ </button>
+
+ <div style="margin-top:22px">
+  <h3>📜 RIWAYAT PENUKARAN</h3>
+  <div id="exchangeHistory"></div>
+ </div>
+
+</section>
+
+<!-- DAFTAR CUSTOMER -->
+<section id="listPanel" class="panel">
+ <h3>👥 DAFTAR CUSTOMER</h3>
+
+ <input
+  id="searchInput"
+  placeholder="Cari nama customer..."
+  oninput="renderCustomers()"
+ >
+
+ <div id="customerList" class="customer-list"></div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="leaderboard">
+ <h3>🏆 LEADERBOARD PENUKARAN POIN TERBANYAK</h3>
+ <div id="leaderboardList"></div>
+</section>
+
+<!-- DETAIL CUSTOMER -->
+<section id="detailPanel" class="panel">
+
+ <button class="back-btn" onclick="backToList()">← KEMBALI</button>
+
+ <h2 id="detailName">Nama Customer</h2>
+
+ <div class="point-display">
+  <small>SALDO POIN SAAT INI</small>
+  <h1 id="detailPoints">0</h1>
+  <small>POIN</small>
+ </div>
+
+ <!-- KONTROL ADMIN -->
+ <div id="detailAdminControls" class="admin-only">
+
+  <h3>➕ TAMBAH POIN CUSTOMER</h3>
+
+  <div class="point-buttons">
+   <button onclick="addPoints(10)">+10</button>
+   <button onclick="addPoints(20)">+20</button>
+   <button onclick="addPoints(50)">+50</button>
+  </div>
+
+  <input
+   id="customPoints"
+   type="number"
+   min="1"
+   placeholder="Jumlah poin lainnya"
+  >
+
+  <button class="add-btn" onclick="addCustomPoints()">
+   TAMBAH POIN
+  </button>
+
+  <button class="delete-btn" onclick="deleteCustomer()">
+   HAPUS CUSTOMER
+  </button>
+
+ </div>
+
+ <p id="publicNotice" style="color:#91a6c3;text-align:center;margin-top:15px">
+  Hanya admin yang dapat mengubah poin customer.
+ </p>
+
+</section>
+
+<div class="footer">
+ RENTAL PS YB • CUSTOMER LOYALTY SYSTEM
+</div>
+
+</div>
+
+<!-- LOGIN ADMIN -->
+<div id="loginModal">
+
+ <div class="login-box">
+
+  <h2>🔐 LOGIN ADMIN</h2>
+
+  <p>Masukkan password untuk membuka mode admin.</p>
+
+  <input
+   id="adminPassword"
+   type="password"
+   placeholder="Password admin"
+   onkeydown="if(event.key==='Enter')loginAdmin()"
+  >
+
+  <div id="loginError" class="login-error">
+   Password salah. Coba lagi.
+  </div>
+
+  <div class="login-actions">
+   <button class="cancel-btn" onclick="closeLogin()">BATAL</button>
+   <button class="admin-button" onclick="loginAdmin()">MASUK</button>
+  </div>
+
+ </div>
+
+</div>
+
+<script>
+
+/* KONFIGURASI */
+const ADMIN_PASSWORD = "Umbara86";
+
+let customers = JSON.parse(localStorage.getItem("customers")) || [];
+let exchangeHistory = JSON.parse(localStorage.getItem("exchangeHistory")) || [];
+
+let isAdmin = false;
+let selectedCustomerId = null;
+
+/* INTRO */
+window.addEventListener("load",()=>{
+ setTimeout(()=>{
+  const intro=document.getElementById("intro");
+  if(intro)intro.classList.add("hide");
+ },3200);
+});
+
+/* STORAGE */
+function saveData(){
+ localStorage.setItem("customers",JSON.stringify(customers));
+ localStorage.setItem("exchangeHistory",JSON.stringify(exchangeHistory));
+}
+
+/* LOGIN */
+function showLogin(){
+ document.getElementById("loginModal").style.display="flex";
+ document.getElementById("adminPassword").value="";
+ document.getElementById("loginError").style.display="none";
+ document.getElementById("adminPassword").focus();
+}
+
+function closeLogin(){
+ const modal=document.getElementById("loginModal");
+ if(modal)modal.style.display="none";
+}
+
+function loginAdmin(){
+
+ const password=document.getElementById("adminPassword").value;
+
+ if(password===ADMIN_PASSWORD){
+
+  isAdmin=true;
+
+  closeLogin();
+  updateMode();
+
+  alert("Mode admin berhasil dibuka!");
+
+ }else{
+
+  document.getElementById("loginError").style.display="block";
+
+ }
+
+}
+
+function logout(){
+
+ isAdmin=false;
+ selectedCustomerId=null;
+
+ document.getElementById("detailPanel").style.display="none";
+ document.getElementById("listPanel").style.display="block";
+
+ updateMode();
+
+}
+
+/* MODE ADMIN */
+function updateMode(){
+
+ document.getElementById("adminButton").style.display=
+  isAdmin?"none":"inline-block";
+
+ document.getElementById("logoutButton").style.display=
+  isAdmin?"inline-block":"none";
+
+ document.getElementById("adminAddPanel").style.display=
+  isAdmin?"block":"none";
+
+ document.getElementById("adminExchangePanel").style.display=
+  isAdmin?"block":"none";
+
+ document.getElementById("detailAdminControls").style.display=
+  (isAdmin && selectedCustomerId!==null)?"block":"none";
+
+ document.getElementById("publicNotice").style.display=
+  isAdmin?"none":"block";
+
+ if(isAdmin){
+  renderExchangeCustomerOptions();
+  renderExchangeHistory();
+ }
+
+}
+
+/* TAMBAH CUSTOMER */
+function addCustomer(){
+
+ if(!isAdmin)return;
+
+ const input=document.getElementById("newCustomerName");
+ const name=input.value.trim();
+
+ if(!name){
+  alert("Masukkan nama customer!");
+  return;
+ }
+
+ if(customers.some(c=>c.name.toLowerCase()===name.toLowerCase())){
+  alert("Nama customer sudah terdaftar!");
+  return;
+ }
+
+ customers.push({
+  id:Date.now().toString()+Math.random().toString(16).slice(2),
+  name:name,
+  points:0
+ });
+
+ input.value="";
+
+ saveData();
+ renderAll();
+
+}
+
+/* TAMPILKAN CUSTOMER */
+function renderCustomers(){
+
+ const list=document.getElementById("customerList");
+ const query=document.getElementById("searchInput").value.toLowerCase();
+
+ const filtered=customers.filter(c=>
+  c.name.toLowerCase().includes(query)
+ );
+
+ list.innerHTML="";
+
+ if(filtered.length===0){
+  list.innerHTML='<div class="empty">Belum ada customer yang ditemukan.</div>';
+  return;
+ }
+
+ filtered.forEach(customer=>{
+
+  const card=document.createElement("div");
+  card.className="customer";
+
+  const name=document.createElement("strong");
+  name.textContent=customer.name;
+
+  const points=document.createElement("small");
+  points.textContent=customer.points+" POIN";
+
+  card.append(name,points);
+
+  card.onclick=()=>openCustomer(customer.id);
+
+  list.appendChild(card);
+
+ });
+
+}
+
+/* BUKA DETAIL */
+function openCustomer(id){
+
+ selectedCustomerId=id;
+
+ document.getElementById("listPanel").style.display="none";
+ document.getElementById("detailPanel").style.display="block";
+
+ updateDetail();
+
+}
+
+/* UPDATE DETAIL */
+function updateDetail(){
+
+ const customer=customers.find(c=>
+  String(c.id)===String(selectedCustomerId)
+ );
+
+ if(!customer)return;
+
+ document.getElementById("detailName").textContent=customer.name;
+ document.getElementById("detailPoints").textContent=customer.points;
+
+ document.getElementById("detailAdminControls").style.display=
+  isAdmin?"block":"none";
+
+ document.getElementById("publicNotice").style.display=
+  isAdmin?"none":"block";
+
+}
+
+/* KEMBALI */
+function backToList(){
+
+ selectedCustomerId=null;
+
+ document.getElementById("detailPanel").style.display="none";
+ document.getElementById("listPanel").style.display="block";
+
+}
+
+/* TAMBAH POIN */
+function addPoints(amount){
+
+ if(!isAdmin)return;
+
+ const customer=customers.find(c=>
+  String(c.id)===String(selectedCustomerId)
+ );
+
+ if(!customer)return;
+
+ customer.points+=amount;
+
+ saveData();
+ updateDetail();
+ renderAll();
+
+}
+
+/* TAMBAH POIN BEBAS */
+function addCustomPoints(){
+
+ if(!isAdmin)return;
+
+ const amount=Number(document.getElementById("customPoints").value);
+
+ if(!Number.isInteger(amount)||amount<=0){
+  alert("Masukkan jumlah poin yang valid.");
+  return;
+ }
+
+ addPoints(amount);
+
+ document.getElementById("customPoints").value="";
+
+}
+
+/* HAPUS CUSTOMER */
+function deleteCustomer(){
+
+ if(!isAdmin)return;
+
+ const customer=customers.find(c=>
+  String(c.id)===String(selectedCustomerId)
+ );
+
+ if(!customer)return;
+
+ if(!confirm("Yakin ingin menghapus customer "+customer.name+"?"))return;
+
+ customers=customers.filter(c=>
+  String(c.id)!==String(selectedCustomerId)
+ );
+
+ saveData();
+
+ backToList();
+ renderAll();
+
+}
+
+/* DROPDOWN CUSTOMER */
+function renderExchangeCustomerOptions(){
+
+ const select=document.getElementById("exchangeCustomer");
+
+ const previous=String(select.value||"");
+
+ select.innerHTML="";
+
+ const defaultOption=document.createElement("option");
+
+ defaultOption.value="";
+ defaultOption.textContent="-- Pilih Customer --";
+
+ select.appendChild(defaultOption);
+
+ customers.forEach(customer=>{
+
+  const option=document.createElement("option");
+
+  option.value=String(customer.id);
+  option.textContent=customer.name+" ("+customer.points+" poin)";
+
+  select.appendChild(option);
+
+ });
+
+ if(customers.some(c=>String(c.id)===previous)){
+  select.value=previous;
+ }else{
+  select.value="";
+ }
+
+ updateExchangePreview();
+
+}
+
+/* PREVIEW PENUKARAN */
+function updateExchangePreview(){
+
+ const select=document.getElementById("exchangeCustomer");
+
+ const customerId=String(select.value||"");
+
+ const amount=Number(document.getElementById("exchangeAmount").value);
+
+ const customer=customers.find(c=>
+  String(c.id)===customerId
+ );
+
+ const preview=document.getElementById("exchangePreview");
+
+ if(!customer){
+  preview.textContent="Pilih customer terlebih dahulu.";
+  return;
+ }
+
+ if(!document.getElementById("exchangeAmount").value){
+  preview.textContent="Saldo customer: "+customer.points+" poin.";
+  return;
+ }
+
+ if(!Number.isInteger(amount)||amount<10||amount%10!==0){
+  preview.textContent="Jumlah poin harus kelipatan 10 dan minimal 10.";
+  return;
+ }
+
+ if(amount>customer.points){
+  preview.textContent="Poin customer tidak mencukupi. Saldo: "+customer.points+" poin.";
+  return;
+ }
+
+ preview.textContent=amount+" poin = "+(amount/10)+" jam bermain.";
+
+}
+
+/* TUKAR POIN */
+function exchangePoints(){
+
+ if(!isAdmin){
+  alert("Hanya admin yang dapat menukarkan poin.");
+  return;
+ }
+
+ const select=document.getElementById("exchangeCustomer");
+
+ const customerId=String(select.value||"");
+
+ const amount=Number(document.getElementById("exchangeAmount").value);
+
+ const customer=customers.find(c=>
+  String(c.id)===customerId
+ );
+
+ if(!customer){
+  alert("Pilih customer terlebih dahulu.");
+  select.focus();
+  return;
+ }
+
+ if(!Number.isInteger(amount)||amount<10||amount%10!==0){
+  alert("Jumlah penukaran harus kelipatan 10 dan minimal 10 poin.");
+  return;
+ }
+
+ if(amount>customer.points){
+  alert("Poin customer tidak mencukupi! Saldo saat ini: "+customer.points+" poin.");
+  return;
+ }
+
+ const hours=amount/10;
+
+ if(!confirm(
+  "Tukarkan "+amount+" poin milik "+customer.name+
+  " menjadi "+hours+" jam bermain?"
+ ))return;
+
+ customer.points-=amount;
+
+ exchangeHistory.push({
+
+  id:Date.now().toString()+Math.random().toString(16).slice(2),
+
+  customerId:String(customer.id),
+
+  customerName:customer.name,
+
+  points:amount,
+
+  hours:hours,
+
+  date:new Date().toLocaleString("id-ID")
+
+ });
+
+ document.getElementById("exchangeAmount").value="";
+
+ saveData();
+
+ renderAll();
+
+ renderExchangeCustomerOptions();
+ renderExchangeHistory();
+
+ if(String(selectedCustomerId)===String(customer.id)){
+  updateDetail();
+ }
+
+ alert("Berhasil! "+hours+" jam bermain berhasil ditukarkan.");
+
+}
+
+/* RIWAYAT PENUKARAN */
+function renderExchangeHistory(){
+
+ const box=document.getElementById("exchangeHistory");
+
+ if(!box)return;
+
+ box.innerHTML="";
+
+ const records=[...exchangeHistory].reverse();
+
+ if(records.length===0){
+  box.innerHTML='<div class="empty">Belum ada riwayat penukaran.</div>';
+  return;
+ }
+
+ records.forEach(record=>{
+
+  const item=document.createElement("div");
+
+  item.className="history-item";
+
+  item.textContent=
+   record.date+" — "+record.customerName+
+   " menukar "+record.points+" poin menjadi "+record.hours+" jam.";
+
+  box.appendChild(item);
+
+ });
+
+}
+
+/* LEADERBOARD */
+function renderLeaderboard(){
+
+ const box=document.getElementById("leaderboardList");
+
+ box.innerHTML="";
+
+ const totals={};
+
+ exchangeHistory.forEach(record=>{
+
+  const id=String(record.customerId);
+
+  if(!totals[id]){
+   totals[id]={
+    name:record.customerName,
+    points:0,
+    hours:0
+   };
+  }
+
+  totals[id].points+=Number(record.points)||0;
+  totals[id].hours+=Number(record.hours)||0;
+
+ });
+
+ const ranking=Object.values(totals).sort((a,b)=>
+  b.points-a.points
+ );
+
+ if(ranking.length===0){
+  box.innerHTML='<div class="empty">Belum ada penukaran poin.</div>';
+  return;
+ }
+
+ ranking.forEach((person,index)=>{
+
+  const row=document.createElement("div");
+  row.className="rank-item";
+
+  const left=document.createElement("div");
+  left.className="rank-left";
+
+  const medal=document.createElement("div");
+  medal.className="rank-number";
+  medal.textContent=["🥇","🥈","🥉"][index]||("#"+(index+1));
+
+  const info=document.createElement("div");
+
+  const name=document.createElement("div");
+  name.className="rank-name";
+  name.textContent=person.name;
+
+  const sub=document.createElement("div");
+  sub.className="rank-sub";
+  sub.textContent=person.hours+" jam berhasil ditukar";
+
+  info.append(name,sub);
+  left.append(medal,info);
+
+  const points=document.createElement("div");
+  points.className="rank-points";
+  points.textContent=person.points.toLocaleString("id-ID")+" poin";
+
+  row.append(left,points);
+
+  box.appendChild(row);
+
+ });
+
+}
+
+/* STATISTIK */
+function renderStats(){
+
+ document.getElementById("totalCustomers").textContent=customers.length;
+
+ document.getElementById("totalPoints").textContent=
+  customers.reduce((sum,c)=>
+   sum+(Number(c.points)||0),0
+  ).toLocaleString("id-ID");
+
+}
+
+/* RENDER SEMUA */
+function renderAll(){
+
+ renderCustomers();
+ renderStats();
+ renderLeaderboard();
+
+ if(isAdmin){
+  renderExchangeCustomerOptions();
+  renderExchangeHistory();
+ }
+
+}
+
+/* LOGO GAME MELAYANG */
+
+const GAME_LOGOS = [
+ "https://static.vecteezy.com/system/resources/previews/027/127/502/non_2x/grand-theft-auto-gta-v-logo-grand-theft-auto-gta-v-icon-transparent-free-png.png",
+ "https://banner2.cleanpng.com/20180202/ahw/av2k4jsu6.webp",
+ "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRm57XdbWrjmK7gRvIXJc3SERiOy_C5upsjmsdkdF4fqg&s=10",
+ "https://img.lazcdn.com/g/ff/kf/Sdcefcd236f0347e8bd016fbc97475c0fL.jpg_720x720q80.jpg",
+ "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNiwXf2eYqPZKqVRk_WcuiwTxOhqXoWPqmmysS8RQzLQ&s=10",
+ "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUowB54uKfhOVonqrFfkw0Iveky4zH6CoXOULgruPdZw&s=10",
+ "https://filebroker-cdn.lazada.co.id/kf/S28964f747c5c4089aaf4a655da779ca10.jpg",
+ "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDRk6EQUKcDxh7Twh8dPvFgY-_CcAzJ5zOzsGnYdG2bw&s=10"
+];
+
+function createFloatingLogos(){
+
+ const background=document.getElementById("gameBackground");
+
+ if(!background)return;
+
+ background.innerHTML="";
+
+ for(let i=0;i<18;i++){
+
+  const logo=document.createElement("img");
+
+  logo.className="floating-game-logo";
+
+  logo.src=GAME_LOGOS[i%GAME_LOGOS.length];
+
+  logo.style.left=Math.random()*100+"%";
+
+  logo.style.animationDuration=(12+Math.random()*18)+"s";
+
+  logo.style.animationDelay=(-Math.random()*25)+"s";
+
+  logo.style.width=(45+Math.random()*45)+"px";
+
+  background.appendChild(logo);
+
+ }
+
+}
+
+createFloatingLogos();
+
+/* JALANKAN WEBSITE */
+renderAll();
+updateMode();
+
+</script>
+
+</body>
+</html>
