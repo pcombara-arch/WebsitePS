@@ -440,6 +440,52 @@ select option{background:#091323;color:white}
 .container{
  position:relative;
  z-index:1;
+
+ /* AUTO SCROLL CONTROL */
+#autoScrollControl {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 9998;
+  width: 230px;
+  padding: 15px;
+  background: #111c30;
+  border: 1px solid #348bdf;
+  border-radius: 14px;
+  box-shadow: 0 0 15px #0008;
+}
+
+#autoScrollControl h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #54b5ff;
+}
+
+#autoScrollControl input {
+  width: 100%;
+  margin: 10px 0;
+}
+
+#autoScrollControl button {
+  width: 100%;
+  background: #1678ec;
+  color: white;
+  margin-top: 5px;
+}
+
+#scrollSpeedLabel {
+  color: #70bcff;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  #autoScrollControl {
+    width: 190px;
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
 }
 
 </style>
@@ -668,6 +714,25 @@ select option{background:#091323;color:white}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<div id="autoScrollControl">
+  <h3>📜 AUTO SCROLL</h3>
+
+  <label id="scrollSpeedLabel">Kecepatan: 1.0</label>
+
+  <input
+    type="range"
+    id="scrollSpeed"
+    min="0.2"
+    max="10"
+    step="0.1"
+    value="1"
+  >
+
+  <button id="scrollToggle" onclick="toggleAutoScroll()">
+    ▶ MULAI AUTO SCROLL
+  </button>
+</div>
 
 <script>
 
@@ -1325,6 +1390,87 @@ createFloatingLogos();
 /* JALANKAN WEBSITE */
 renderAll();
 updateMode();
+
+/* AUTO SCROLL SYSTEM */
+
+let autoScrollActive = false;
+let autoScrollSpeed = 1;
+let autoScrollAnimation = null;
+let lastScrollTime = 0;
+let scrollDirection = 1; // 1 = turun, -1 = naik
+
+let speedSlider;
+let speedLabel;
+let scrollButton;
+
+window.addEventListener("DOMContentLoaded", function () {
+  speedSlider = document.getElementById("scrollSpeed");
+  speedLabel = document.getElementById("scrollSpeedLabel");
+  scrollButton = document.getElementById("scrollToggle");
+
+  if (speedSlider && speedLabel) {
+    speedSlider.addEventListener("input", function () {
+      autoScrollSpeed = Number(this.value);
+      speedLabel.textContent =
+        "Kecepatan: " + autoScrollSpeed.toFixed(1);
+    });
+  }
+});
+
+if (speedSlider) {
+  speedSlider.addEventListener("input", function () {
+    autoScrollSpeed = Number(this.value);
+    speedLabel.textContent = "Kecepatan: " + autoScrollSpeed.toFixed(1);
+  });
+}
+
+function toggleAutoScroll() {
+  if (!scrollButton) {
+    console.error("Tombol auto-scroll tidak ditemukan!");
+    return;
+  }
+
+  autoScrollActive = !autoScrollActive;
+
+  if (autoScrollActive) {
+    scrollButton.textContent = "⏸ JEDA AUTO SCROLL";
+    lastScrollTime = 0;
+    autoScrollAnimation = requestAnimationFrame(autoScrollLoop);
+  } else {
+    scrollButton.textContent = "▶ MULAI AUTO SCROLL";
+    cancelAnimationFrame(autoScrollAnimation);
+  }
+}
+
+function autoScrollLoop(timestamp) {
+  if (!autoScrollActive) return;
+
+  if (!lastScrollTime) lastScrollTime = timestamp;
+
+  const deltaTime = Math.min(timestamp - lastScrollTime, 50);
+  lastScrollTime = timestamp;
+
+  const maxScroll =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const distance = autoScrollSpeed * deltaTime * 0.06;
+
+  if (scrollDirection === 1) {
+    window.scrollBy(0, distance);
+
+    if (window.scrollY >= maxScroll - 1) {
+      scrollDirection = -1;
+    }
+  } else {
+    window.scrollBy(0, -distance);
+
+    if (window.scrollY <= 1) {
+      scrollDirection = 1;
+    }
+  }
+
+  autoScrollAnimation = requestAnimationFrame(autoScrollLoop);
+}
 
 </script>
 
