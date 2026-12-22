@@ -624,12 +624,21 @@ select option{background:#091323;color:white}
 
   <h2>🔐 LOGIN ADMIN</h2>
 
-  <p>Masukkan password untuk membuka mode admin.</p>
+  <p>Masuk menggunakan akun Admin Firebase.</p>
+
+  <input
+   id="adminEmail"
+   type="email"
+   placeholder="Email admin"
+   autocomplete="username"
+   onkeydown="if(event.key==='Enter')loginAdmin()"
+  >
 
   <input
    id="adminPassword"
    type="password"
    placeholder="Password admin"
+   autocomplete="current-password"
    onkeydown="if(event.key==='Enter')loginAdmin()"
   >
 
@@ -646,16 +655,53 @@ select option{background:#091323;color:white}
 
 </div>
 
+<!-- FIREBASE SDK (compat agar cocok dengan script website ini) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
 <script>
 
-/* KONFIGURASI */
-const ADMIN_PASSWORD = "Umbara86";
+/* KONFIGURASI FIREBASE */
+const firebaseConfig = {
+ apiKey: "AIzaSyDSqDKJYg40_mUr6skQ8Y0KAgdBhaXOslo",
+ authDomain: "rental-poin-ps.firebaseapp.com",
+ databaseURL: "https://rental-poin-ps-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "rental-poin-ps",
+ storageBucket: "rental-poin-ps.firebasestorage.app",
+ messagingSenderId: "897309429668",
+ appId: "1:897309429668:web:1a2970e5fba451a8e4bb31",
+ measurementId: "G-K6TDB3LF49"
+};
 
-let customers = JSON.parse(localStorage.getItem("customers")) || [];
-let exchangeHistory = JSON.parse(localStorage.getItem("exchangeHistory")) || [];
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const database = firebase.database();
+const dataRef = database.ref("rentalPSYB");
+const ADMIN_UID = "5TFANLjFH3W3LV6f0PB9Utz81FJ3";
 
+/* DATA LAMA DI HP INI DISIMPAN SEMENTARA UNTUK DIPINDAHKAN */
+const legacyCustomers = JSON.parse(localStorage.getItem("customers") || "[]");
+const legacyExchangeHistory = JSON.parse(localStorage.getItem("exchangeHistory") || "[]");
+
+let customers = [];
+let exchangeHistory = [];
 let isAdmin = false;
 let selectedCustomerId = null;
+let databaseReady = false;
+
+/* AMBIL DATA ONLINE DAN SINKRONKAN SEMUA PERANGKAT */
+dataRef.on("value", (snapshot) => {
+ const data = snapshot.val() || {};
+ customers = Array.isArray(data.customers) ? data.customers : [];
+ exchangeHistory = Array.isArray(data.exchangeHistory) ? data.exchangeHistory : [];
+ databaseReady = true;
+ renderAll();
+ if (selectedCustomerId !== null) updateDetail();
+}, (error) => {
+ console.error("Firebase read error:", error);
+ alert("Gagal membaca database: " + error.message);
+});
 
 /* INTRO */
 window.addEventListener("load",()=>{
@@ -665,18 +711,63 @@ window.addEventListener("load",()=>{
  },3200);
 });
 
-/* STORAGE */
-function saveData(){
- localStorage.setItem("customers",JSON.stringify(customers));
- localStorage.setItem("exchangeHistory",JSON.stringify(exchangeHistory));
+/* SIMPAN KE FIREBASE */
+async function saveData(){
+ if(!isAdmin || !databaseReady){
+  alert("Database belum siap atau kamu belum login sebagai Admin.");
+  return false;
+ }
+ try{
+  await dataRef.set({customers: customers, exchangeHistory: exchangeHistory});
+  localStorage.setItem("customers", JSON.stringify(customers));
+  localStorage.setItem("exchangeHistory", JSON.stringify(exchangeHistory));
+  return true;
+ }catch(error){
+  console.error("Firebase write error:", error);
+  alert("Gagal menyimpan ke database: " + error.message);
+  return false;
+ }
 }
 
-/* LOGIN */
+/* PINDAHKAN DATA LAMA DARI HP ADMIN JIKA DATABASE MASIH KOSONG */
+async function migrateOldDataIfNeeded(){
+ try{
+  const snapshot = await dataRef.once("value");
+  const onlineData = snapshot.val();
+  const onlineHasData = onlineData && (
+   (Array.isArray(onlineData.customers) && onlineData.customers.length > 0) ||
+   (Array.isArray(onlineData.exchangeHistory) && onlineData.exchangeHistory.length > 0)
+  );
+  if(onlineHasData){
+   alert("Database online sudah berisi data. Data lama di perangkat ini tidak ditimpa.");
+   return;
+  }
+  if(legacyCustomers.length === 0 && legacyExchangeHistory.length === 0) return;
+  const confirmed = confirm(
+   "Database online masih kosong. Pindahkan " + legacyCustomers.length +
+   " customer dan " + legacyExchangeHistory.length +
+   " riwayat dari perangkat ini ke Firebase?"
+  );
+  if(!confirmed) return;
+  await dataRef.set({customers: legacyCustomers, exchangeHistory: legacyExchangeHistory});
+  localStorage.setItem("customers", JSON.stringify(legacyCustomers));
+  localStorage.setItem("exchangeHistory", JSON.stringify(legacyExchangeHistory));
+  alert("Berhasil! Data lama sudah dipindahkan ke database online.");
+ }catch(error){
+  console.error("Migration error:", error);
+  alert("Gagal memindahkan data lama: " + error.message);
+ }
+}
+
+/* LOGIN FIREBASE */
 function showLogin(){
  document.getElementById("loginModal").style.display="flex";
+ document.getElementById("adminEmail").value="";
  document.getElementById("adminPassword").value="";
- document.getElementById("loginError").style.display="none";
- document.getElementById("adminPassword").focus();
+ const errorBox=document.getElementById("loginError");
+ errorBox.textContent="Login gagal. Periksa email dan password.";
+ errorBox.style.display="none";
+ document.getElementById("adminEmail").focus();
 }
 
 function closeLogin(){
@@ -684,38 +775,52 @@ function closeLogin(){
  if(modal)modal.style.display="none";
 }
 
-function loginAdmin(){
-
+async function loginAdmin(){
+ const email=document.getElementById("adminEmail").value.trim();
  const password=document.getElementById("adminPassword").value;
-
- if(password===ADMIN_PASSWORD){
-
+ const errorBox=document.getElementById("loginError");
+ errorBox.style.display="none";
+ if(!email || !password){
+  errorBox.textContent="Masukkan email dan password Admin.";
+  errorBox.style.display="block";
+  return;
+ }
+ try{
+  const credential=await auth.signInWithEmailAndPassword(email,password);
+  if(!credential.user || credential.user.uid!==ADMIN_UID){
+   await auth.signOut();
+   throw new Error("Akun ini tidak memiliki hak Admin.");
+  }
   isAdmin=true;
-
   closeLogin();
   updateMode();
-
-  alert("Mode admin berhasil dibuka!");
-
- }else{
-
-  document.getElementById("loginError").style.display="block";
-
+  await migrateOldDataIfNeeded();
+  alert("Login Admin berhasil!");
+ }catch(error){
+  console.error("Login error:",error);
+  errorBox.textContent="Login gagal: "+error.message;
+  errorBox.style.display="block";
  }
-
 }
 
-function logout(){
-
+async function logout(){
+ try{await auth.signOut();}
+ catch(error){alert("Gagal logout: "+error.message);}
  isAdmin=false;
  selectedCustomerId=null;
-
  document.getElementById("detailPanel").style.display="none";
  document.getElementById("listPanel").style.display="block";
-
  updateMode();
-
 }
+
+auth.onAuthStateChanged((user)=>{
+ isAdmin=!!user && user.uid===ADMIN_UID;
+ if(user && !isAdmin){
+  auth.signOut();
+  alert("Akun ini tidak memiliki hak Admin.");
+ }
+ updateMode();
+});
 
 /* MODE ADMIN */
 function updateMode(){
@@ -746,7 +851,7 @@ function updateMode(){
 }
 
 /* TAMBAH CUSTOMER */
-function addCustomer(){
+async function addCustomer(){
 
  if(!isAdmin)return;
 
@@ -771,7 +876,7 @@ function addCustomer(){
 
  input.value="";
 
- saveData();
+ await saveData();
  renderAll();
 
 }
@@ -857,7 +962,7 @@ function backToList(){
 }
 
 /* TAMBAH POIN */
-function addPoints(amount){
+async function addPoints(amount){
 
  if(!isAdmin)return;
 
@@ -869,7 +974,7 @@ function addPoints(amount){
 
  customer.points+=amount;
 
- saveData();
+ await saveData();
  updateDetail();
  renderAll();
 
@@ -894,7 +999,7 @@ function addCustomPoints(){
 }
 
 /* HAPUS CUSTOMER */
-function deleteCustomer(){
+async function deleteCustomer(){
 
  if(!isAdmin)return;
 
@@ -910,7 +1015,7 @@ function deleteCustomer(){
   String(c.id)!==String(selectedCustomerId)
  );
 
- saveData();
+ await saveData();
 
  backToList();
  renderAll();
@@ -994,7 +1099,7 @@ function updateExchangePreview(){
 }
 
 /* TUKAR POIN */
-function exchangePoints(){
+async function exchangePoints(){
 
  if(!isAdmin){
   alert("Hanya admin yang dapat menukarkan poin.");
@@ -1054,7 +1159,7 @@ function exchangePoints(){
 
  document.getElementById("exchangeAmount").value="";
 
- saveData();
+ await saveData();
 
  renderAll();
 
