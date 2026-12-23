@@ -580,9 +580,27 @@ select option{background:#091323;color:white}
 <!-- ADMIN: TAMBAH CUSTOMER -->
 <section id="adminAddPanel" class="panel admin-only">
  <h3>➕ TAMBAH CUSTOMER BARU</h3>
+
  <input id="newCustomerName" placeholder="Nama customer">
- <button class="add-btn" onclick="addCustomer()">TAMBAH CUSTOMER</button>
+
+ <input
+  id="newCustomerCode"
+  placeholder="Kode custom, contoh YB001"
+  style="text-transform:uppercase"
+ >
+
+ <button class="add-btn" onclick="addCustomer()">
+  TAMBAH CUSTOMER
+ </button>
 </section>
+
+<button
+ class="add-btn"
+ onclick="startCustomerScanner()"
+ style="margin-bottom:20px"
+>
+ 📷 SCAN CUSTOMER
+</button>
 
 <!-- ADMIN: input jam main -->
 <section id="adminExchangePanel" class="exchange-admin admin-only">
@@ -671,6 +689,26 @@ select option{background:#091323;color:white}
  <div id="customerList" class="customer-list"></div>
 </section>
 
+<!-- SCANNER CUSTOMER -->
+<section id="barcodeScanPanel" class="panel admin-only" style="display:none">
+ <h3>📷 SCAN KARTU CUSTOMER</h3>
+
+ <p style="color:#a8c6e8;margin-bottom:12px">
+  Arahkan kamera ke QR Code kartu customer.
+ </p>
+
+ <div id="qrReader" style="width:100%;max-width:450px;margin:auto"></div>
+
+ <button
+  class="delete-btn"
+  onclick="stopCustomerScanner()"
+ >
+  TUTUP KAMERA
+ </button>
+
+ <div id="scanCustomerResult" style="margin-top:15px"></div>
+</section>
+
 <!-- LEADERBOARD -->
 <section class="leaderboard">
  <h3>🏆 LEADERBOARD JAM BERMAIN TERBANYAK!!!</h3>
@@ -691,6 +729,43 @@ select option{background:#091323;color:white}
 </div>
 
 <div id="detailAdminControls" class="admin-only">
+  <div class="panel">
+ <h3>🔖 KODE CUSTOMER</h3>
+
+ <p id="detailCustomerCode" style="color:#54b5ff;font-size:25px;font-weight:bold">
+  -
+ </p>
+
+ <div id="customerQrCode"
+  style="background:white;padding:12px;width:max-content;max-width:100%;margin:15px auto">
+ </div>
+
+ <input
+  id="editCustomerCode"
+  placeholder="Ubah kode customer"
+  style="text-transform:uppercase"
+ >
+
+ <button class="add-btn" onclick="saveCustomerCode()">
+  SIMPAN KODE CUSTOMER
+ </button>
+</div>
+
+<div class="panel">
+ <h3>⏱ TAMBAH JAM BERMAIN</h3>
+
+ <input
+  id="scanAddHours"
+  type="number"
+  min="1"
+  placeholder="Masukkan jumlah jam"
+ >
+
+ <button class="add-btn" onclick="addScannedHours()">
+  TAMBAH JAM CUSTOMER
+ </button>
+</div>
+
   <h3>➕ INPUT JAM BERMAIN</h3>
 
   <input
@@ -796,6 +871,8 @@ select option{background:#091323;color:white}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
 
 <div id="autoScrollControl">
   <h3>📜 AUTO SCROLL</h3>
@@ -1024,32 +1101,128 @@ document.getElementById("listPanel").style.display =
 
 }
 
-/* TAMBAH CUSTOMER */
-async function addCustomer() {
-  if (!isAdmin) return;
+/* QR CODE CUSTOMER */
 
-  const input = document.getElementById("newCustomerName");
-  const name = input.value.trim();
+function renderCustomerQRCode(){
 
-  if (!name) {
-    alert("Masukkan nama customer!");
-    return;
-  }
+ const customer=customers.find(c=>
+  String(c.id)===String(selectedCustomerId)
+ );
 
-  if (customers.some(c => c.name.toLowerCase() === name.toLowerCase())) {
-    alert("Nama customer sudah terdaftar!");
-    return;
-  }
+ if(!customer)return;
 
-  customers.push({
-    id: Date.now().toString() + Math.random().toString(16).slice(2),
-    name: name,
-    hours: 0
+ const code=customer.code||"";
+
+ document.getElementById("detailCustomerCode").textContent=
+  code||"BELUM ADA KODE";
+
+ document.getElementById("editCustomerCode").value=code;
+
+ const qrBox=document.getElementById("customerQrCode");
+
+ qrBox.innerHTML="";
+
+ if(code && typeof QRCode!=="undefined"){
+  new QRCode(qrBox,{
+   text:code,
+   width:180,
+   height:180,
+   correctLevel:QRCode.CorrectLevel.H
   });
+ }
 
-  input.value = "";
-  await saveData();
+}
+
+/* SIMPAN KODE CUSTOM */
+
+async function saveCustomerCode(){
+
+ if(!isAdmin)return;
+
+ const customer=customers.find(c=>
+  String(c.id)===String(selectedCustomerId)
+ );
+
+ if(!customer)return;
+
+ const code=document.getElementById("editCustomerCode")
+  .value.trim().toUpperCase();
+
+ if(!code){
+  alert("Kode tidak boleh kosong!");
+  return;
+ }
+
+ const duplicate=customers.some(c=>
+  String(c.id)!==String(customer.id) &&
+  (c.code||"").toUpperCase()===code
+ );
+
+ if(duplicate){
+  alert("Kode tersebut sudah digunakan customer lain!");
+  return;
+ }
+
+ customer.code=code;
+
+ const saved=await saveData();
+
+ if(saved){
+  renderCustomerQRCode();
   renderAll();
+  alert("Kode customer berhasil disimpan!");
+ }
+
+}
+
+/* TAMBAH CUSTOMER */
+async function addCustomer(){
+
+ if(!isAdmin)return;
+
+ const nameInput=document.getElementById("newCustomerName");
+ const codeInput=document.getElementById("newCustomerCode");
+
+ const name=nameInput.value.trim();
+ const code=codeInput.value.trim().toUpperCase();
+
+ if(!name){
+  alert("Masukkan nama customer!");
+  return;
+ }
+
+ if(!code){
+  alert("Masukkan kode customer!");
+  return;
+ }
+
+ if(customers.some(c=>c.name.toLowerCase()===name.toLowerCase())){
+  alert("Nama customer sudah terdaftar!");
+  return;
+ }
+
+ if(customers.some(c=>(c.code||"").toUpperCase()===code)){
+  alert("Kode customer sudah digunakan!");
+  return;
+ }
+
+ customers.push({
+  id:Date.now().toString()+Math.random().toString(16).slice(2),
+  name:name,
+  code:code,
+  points:0
+ });
+
+ nameInput.value="";
+ codeInput.value="";
+
+ const saved=await saveData();
+
+ if(saved){
+  renderAll();
+  alert("Customer berhasil ditambahkan!");
+ }
+
 }
 
 
@@ -1095,8 +1268,130 @@ function openCustomer(id) {
   document.getElementById("detailPanel").style.display = "block";
 
   updateDetail();
+  renderCustomerQRCode();
 }
 
+/* SCANNER QR CUSTOMER */
+
+let customerScanner=null;
+let scannerRunning=false;
+
+async function startCustomerScanner(){
+
+ if(!isAdmin)return;
+
+ const panel=document.getElementById("barcodeScanPanel");
+ panel.style.display="block";
+
+ document.getElementById("scanCustomerResult").innerHTML="";
+
+ if(scannerRunning)return;
+
+ try{
+
+  customerScanner=new Html5Qrcode("qrReader");
+
+  await customerScanner.start(
+   {facingMode:"environment"},
+   {
+    fps:10,
+    qrbox:{width:250,height:250}
+   },
+   async(decodedText)=>{
+
+    const code=decodedText.trim().toUpperCase();
+
+    const customer=customers.find(c=>
+     (c.code||"").toUpperCase()===code
+    );
+
+    if(!customer){
+     document.getElementById("scanCustomerResult").innerHTML=
+      "<p style='color:#ff7777'>Customer dengan kode "+code+" tidak ditemukan.</p>";
+     return;
+    }
+
+    await stopCustomerScanner();
+
+    selectedCustomerId=customer.id;
+
+    document.getElementById("listPanel").style.display="none";
+    document.getElementById("detailPanel").style.display="block";
+    document.getElementById("barcodeScanPanel").style.display="none";
+
+    updateDetail();
+
+    document.getElementById("scanCustomerResult").innerHTML=
+     "<p>Customer ditemukan: "+customer.name+"</p>";
+
+   }
+  );
+
+  async function addScannedHours(){
+
+ if(!isAdmin)return;
+
+ const customer=customers.find(c=>
+  String(c.id)===String(selectedCustomerId)
+ );
+
+ if(!customer)return;
+
+ const hours=Number(document.getElementById("scanAddHours").value);
+
+ if(!Number.isInteger(hours)||hours<=0){
+  alert("Masukkan jumlah jam yang valid!");
+  return;
+ }
+
+ if(!confirm("Tambahkan "+hours+" jam untuk "+customer.name+"?"))return;
+
+ customer.points+=hours*10;
+
+ const saved=await saveData();
+
+ if(saved){
+
+  document.getElementById("scanAddHours").value="";
+
+  updateDetail();
+  renderAll();
+
+  alert("Berhasil menambahkan "+hours+" jam bermain!");
+
+ }
+
+}
+
+  scannerRunning=true;
+
+ }catch(error){
+
+  alert("Kamera gagal dibuka: "+error);
+
+ }
+
+}
+
+async function stopCustomerScanner(){
+
+ if(customerScanner && scannerRunning){
+
+  try{
+   await customerScanner.stop();
+   await customerScanner.clear();
+  }catch(error){
+   console.log(error);
+  }
+
+ }
+
+ customerScanner=null;
+ scannerRunning=false;
+
+ document.getElementById("barcodeScanPanel").style.display="none";
+
+}
 
 /* UPDATE DETAIL */
 function updateDetail() {
