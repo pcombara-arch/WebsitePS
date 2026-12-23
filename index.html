@@ -614,6 +614,104 @@ select option{background:#091323;color:white}
  </button>
 </section>
 
+<!-- DETAIL CUSTOMER -->
+<section id="detailPanel" class="panel">
+
+ <button class="back-btn" onclick="backToList()">← KEMBALI</button>
+
+ <h2 id="detailName">Nama Customer</h2>
+
+<div class="point-display">
+  <small>TOTAL JAM BERMAIN</small>
+  <h1 id="detailPoints">0</h1>
+  <small>JAM</small>
+</div>
+
+<div id="detailAdminControls" class="admin-only">
+  <div class="panel">
+ <h3>🔖 KODE CUSTOMER</h3>
+
+ <p id="detailCustomerCode" style="color:#54b5ff;font-size:25px;font-weight:bold">
+  -
+ </p>
+
+ <div id="customerQrCode"
+  style="background:white;padding:12px;width:max-content;max-width:100%;margin:15px auto">
+ </div>
+
+ <input
+  id="editCustomerCode"
+  placeholder="Ubah kode customer"
+  style="text-transform:uppercase"
+ >
+
+ <button class="add-btn" onclick="saveCustomerCode()">
+  SIMPAN KODE CUSTOMER
+ </button>
+</div>
+
+ <button class="add-btn" onclick="addScannedHours()">
+  TAMBAH JAM CUSTOMER
+ </button>
+</div>
+
+  <h3>➕ INPUT JAM BERMAIN</h3>
+
+  <input
+    id="customPoints"
+    type="number"
+    min="0.5"
+    step="0.5"
+    placeholder="Masukkan jumlah jam"
+  >
+
+  <button class="add-btn" onclick="addCustomPoints()">
+    TAMBAH JAM BERMAIN
+  </button>
+
+  <button class="delete-btn" onclick="deleteCustomer()">
+    HAPUS CUSTOMER
+  </button>
+</div>
+
+<p id="publicNotice" style="color:#91a6c3;text-align:center;margin-top:15px">
+  Hanya admin yang dapat mengubah jam bermain customer.
+</p>
+
+ <!-- KONTROL ADMIN -->
+ <div id="detailAdminControls" class="admin-only">
+
+  <h3>➕ TAMBAH POIN CUSTOMER</h3>
+
+  <div class="point-buttons">
+   <button onclick="addPoints(10)">+10</button>
+   <button onclick="addPoints(20)">+20</button>
+   <button onclick="addPoints(50)">+50</button>
+  </div>
+
+  <input
+   id="customPoints"
+   type="number"
+   min="1"
+   placeholder="Jumlah poin lainnya"
+  >
+
+  <button class="add-btn" onclick="addCustomPoints()">
+   TAMBAH POIN
+  </button>
+
+  <button class="delete-btn" onclick="deleteCustomer()">
+   HAPUS CUSTOMER
+  </button>
+
+ </div>
+
+ <p id="publicNotice" style="color:#91a6c3;text-align:center;margin-top:15px">
+  Hanya admin yang dapat mengubah poin customer.
+ </p>
+
+</section>
+
 <button
  class="add-btn"
  onclick="startCustomerScanner()"
@@ -713,114 +811,6 @@ select option{background:#091323;color:white}
 <section class="leaderboard">
  <h3>🏆 LEADERBOARD JAM BERMAIN TERBANYAK!!!</h3>
  <div id="leaderboardList"></div>
-</section>
-
-<!-- DETAIL CUSTOMER -->
-<section id="detailPanel" class="panel">
-
- <button class="back-btn" onclick="backToList()">← KEMBALI</button>
-
- <h2 id="detailName">Nama Customer</h2>
-
-<div class="point-display">
-  <small>TOTAL JAM BERMAIN</small>
-  <h1 id="detailPoints">0</h1>
-  <small>JAM</small>
-</div>
-
-<div id="detailAdminControls" class="admin-only">
-  <div class="panel">
- <h3>🔖 KODE CUSTOMER</h3>
-
- <p id="detailCustomerCode" style="color:#54b5ff;font-size:25px;font-weight:bold">
-  -
- </p>
-
- <div id="customerQrCode"
-  style="background:white;padding:12px;width:max-content;max-width:100%;margin:15px auto">
- </div>
-
- <input
-  id="editCustomerCode"
-  placeholder="Ubah kode customer"
-  style="text-transform:uppercase"
- >
-
- <button class="add-btn" onclick="saveCustomerCode()">
-  SIMPAN KODE CUSTOMER
- </button>
-</div>
-
-<div class="panel">
- <h3>⏱ TAMBAH JAM BERMAIN</h3>
-
- <input
-  id="scanAddHours"
-  type="number"
-  min="1"
-  placeholder="Masukkan jumlah jam"
- >
-
- <button class="add-btn" onclick="addScannedHours()">
-  TAMBAH JAM CUSTOMER
- </button>
-</div>
-
-  <h3>➕ INPUT JAM BERMAIN</h3>
-
-  <input
-    id="customPoints"
-    type="number"
-    min="0.5"
-    step="0.5"
-    placeholder="Masukkan jumlah jam"
-  >
-
-  <button class="add-btn" onclick="addCustomPoints()">
-    TAMBAH JAM BERMAIN
-  </button>
-
-  <button class="delete-btn" onclick="deleteCustomer()">
-    HAPUS CUSTOMER
-  </button>
-</div>
-
-<p id="publicNotice" style="color:#91a6c3;text-align:center;margin-top:15px">
-  Hanya admin yang dapat mengubah jam bermain customer.
-</p>
-
- <!-- KONTROL ADMIN -->
- <div id="detailAdminControls" class="admin-only">
-
-  <h3>➕ TAMBAH POIN CUSTOMER</h3>
-
-  <div class="point-buttons">
-   <button onclick="addPoints(10)">+10</button>
-   <button onclick="addPoints(20)">+20</button>
-   <button onclick="addPoints(50)">+50</button>
-  </div>
-
-  <input
-   id="customPoints"
-   type="number"
-   min="1"
-   placeholder="Jumlah poin lainnya"
-  >
-
-  <button class="add-btn" onclick="addCustomPoints()">
-   TAMBAH POIN
-  </button>
-
-  <button class="delete-btn" onclick="deleteCustomer()">
-   HAPUS CUSTOMER
-  </button>
-
- </div>
-
- <p id="publicNotice" style="color:#91a6c3;text-align:center;margin-top:15px">
-  Hanya admin yang dapat mengubah poin customer.
- </p>
-
 </section>
 
 <div class="footer">
