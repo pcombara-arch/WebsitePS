@@ -486,6 +486,47 @@ select option{background:#091323;color:white}
   }
 }
 
+/* CATATAN SIMPAN JAM CUSTOMER */
+.saved-hours-panel {
+  background: linear-gradient(135deg,#183b2c,#10251f);
+  border: 1px solid #26965d;
+  border-radius: 15px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.saved-hours-panel h3 {
+  color: #65e6a0;
+  margin-bottom: 15px;
+}
+
+.saved-hours-panel button {
+  background: #16834c;
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.saved-hour-item {
+  background: #0b1729;
+  border: 1px solid #28513d;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+.saved-hour-item strong {
+  color: #65e6a0;
+}
+
+.saved-hour-item .delete-saved {
+  background: #571e2b;
+  color: #ffabb4;
+  width: auto;
+  padding: 8px 12px;
+}
+
 }
 
 </style>
@@ -574,6 +615,47 @@ select option{background:#091323;color:white}
     <h3>📜 RIWAYAT JAM BERMAIN</h3>
     <div id="exchangeHistory"></div>
   </div>
+</section>
+
+<!-- CATATAN SIMPAN JAM CUSTOMER -->
+<section id="savedHoursPanel" class="saved-hours-panel admin-only">
+
+  <h3>🕒 CATATAN SIMPAN JAM CUSTOMER</h3>
+
+  <p style="color:#b7d9c5;font-size:14px;margin-bottom:12px">
+    Catat jam customer yang ingin disimpan untuk digunakan besok.
+  </p>
+
+  <label>Pilih Customer</label>
+  <select id="savedHoursCustomer">
+    <option value="">-- Pilih Customer --</option>
+  </select>
+
+  <label>Jumlah Jam yang Disimpan</label>
+  <input
+    type="number"
+    id="savedHoursAmount"
+    min="0.1"
+    step="0.1"
+    placeholder="Contoh: 2"
+  >
+
+  <label>Catatan Tambahan</label>
+  <input
+    type="text"
+    id="savedHoursNote"
+    placeholder="Contoh: Digunakan besok sore"
+  >
+
+  <button onclick="saveCustomerHours()">
+    💾 SIMPAN CATATAN
+  </button>
+
+  <div style="margin-top:22px">
+    <h3>📋 DAFTAR JAM CUSTOMER YANG DISIMPAN</h3>
+    <div id="savedHoursList"></div>
+  </div>
+
 </section>
 
 <!-- DAFTAR CUSTOMER -->
@@ -907,6 +989,9 @@ function updateMode(){
 
  document.getElementById("adminAddPanel").style.display=
   isAdmin?"block":"none";
+
+  document.getElementById("savedHoursPanel").style.display =
+  isAdmin ? "block" : "none";
 
  document.getElementById("adminExchangePanel").style.display=
   isAdmin?"block":"none";
@@ -1264,6 +1349,172 @@ function renderExchangeHistory() {
   });
 }
 
+/* CATATAN SIMPAN JAM CUSTOMER */
+
+function renderSavedHoursCustomerOptions() {
+  const select = document.getElementById("savedHoursCustomer");
+  if (!select) return;
+
+  const previous = select.value;
+
+  select.innerHTML =
+    '<option value="">-- Pilih Customer --</option>';
+
+  customers.forEach(customer => {
+    const option = document.createElement("option");
+    option.value = String(customer.id);
+    option.textContent = customer.name;
+    select.appendChild(option);
+  });
+
+  if (customers.some(c => String(c.id) === previous)) {
+    select.value = previous;
+  }
+}
+
+async function saveCustomerHours() {
+  if (!isAdmin) {
+    alert("Hanya Admin yang dapat menyimpan catatan.");
+    return;
+  }
+
+  const customerId =
+    document.getElementById("savedHoursCustomer").value;
+
+  const amount =
+    Number(document.getElementById("savedHoursAmount").value);
+
+  const note =
+    document.getElementById("savedHoursNote").value.trim();
+
+  const customer = customers.find(c =>
+    String(c.id) === String(customerId)
+  );
+
+  if (!customer) {
+    alert("Pilih customer terlebih dahulu.");
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Masukkan jumlah jam yang valid.");
+    return;
+  }
+
+  if (!customer.savedHourNotes) {
+    customer.savedHourNotes = [];
+  }
+
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  customer.savedHourNotes.push({
+    id: Date.now().toString() +
+      Math.random().toString(16).slice(2),
+    amount: amount,
+    note: note,
+    targetDate: tomorrow.toLocaleDateString("id-ID"),
+    createdAt: new Date().toLocaleString("id-ID")
+  });
+
+  const saved = await saveData();
+
+  if (!saved) return;
+
+  document.getElementById("savedHoursAmount").value = "";
+  document.getElementById("savedHoursNote").value = "";
+
+  renderSavedHoursList();
+
+  alert(
+    "Catatan berhasil disimpan untuk besok!\n" +
+    customer.name + " — " + amount + " jam."
+  );
+}
+
+function renderSavedHoursList() {
+  const box = document.getElementById("savedHoursList");
+  if (!box) return;
+
+  box.innerHTML = "";
+
+  const records = [];
+
+  customers.forEach(customer => {
+    (customer.savedHourNotes || []).forEach(record => {
+      records.push({
+        customerId: customer.id,
+        customerName: customer.name,
+        ...record
+      });
+    });
+  });
+
+  records.reverse();
+
+  if (records.length === 0) {
+    box.innerHTML =
+      '<div class="empty">Belum ada catatan jam yang disimpan.</div>';
+    return;
+  }
+
+  records.forEach(record => {
+    const item = document.createElement("div");
+    item.className = "saved-hour-item";
+
+    const title = document.createElement("strong");
+    title.textContent = record.customerName;
+
+    const amount = document.createElement("div");
+    amount.textContent = "Jam disimpan: " + record.amount + " jam";
+
+    const date = document.createElement("div");
+    date.textContent = "Untuk tanggal: " + record.targetDate;
+
+    const note = document.createElement("div");
+    note.textContent = "Catatan: " + (record.note || "-");
+
+    const created = document.createElement("small");
+    created.style.color = "#91a6c3";
+    created.textContent = "Dicatat: " + record.createdAt;
+
+    const remove = document.createElement("button");
+    remove.className = "delete-saved";
+    remove.textContent = "HAPUS CATATAN";
+    remove.onclick = () => deleteSavedHourNote(
+      record.customerId,
+      record.id
+    );
+
+    item.append(title, amount, date, note, created);
+
+    if (isAdmin) item.appendChild(remove);
+
+    box.appendChild(item);
+  });
+}
+
+async function deleteSavedHourNote(customerId, noteId) {
+  if (!isAdmin) return;
+
+  const customer = customers.find(c =>
+    String(c.id) === String(customerId)
+  );
+
+  if (!customer) return;
+
+  if (!confirm("Yakin ingin menghapus catatan ini?")) return;
+
+  customer.savedHourNotes =
+    (customer.savedHourNotes || []).filter(record =>
+      String(record.id) !== String(noteId)
+    );
+
+  const saved = await saveData();
+
+  if (saved) renderSavedHoursList();
+}
+
 
 /* LEADERBOARD */
 function renderLeaderboard() {
@@ -1331,15 +1582,19 @@ function renderStats() {
 
 
 /* RENDER SEMUA */
-function renderAll() {
-  renderCustomers();
-  renderStats();
-  renderLeaderboard();
+function renderAll(){
 
-  if (isAdmin) {
-    renderExchangeCustomerOptions();
-    renderExchangeHistory();
-  }
+ renderCustomers();
+ renderStats();
+ renderLeaderboard();
+
+ if(isAdmin){
+  renderExchangeCustomerOptions();
+  renderExchangeHistory();
+  renderSavedHoursCustomerOptions();
+  renderSavedHoursList();
+ }
+
 }
 
 /* LOGO GAME MELAYANG */
