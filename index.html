@@ -577,6 +577,26 @@ select option{background:#091323;color:white}
   </div>
 </section>
 
+<!-- SCANNER CUSTOMER -->
+<section id="barcodeScanPanel" class="panel admin-only" style="display:none">
+ <h3>📷 SCAN KARTU CUSTOMER</h3>
+
+ <p style="color:#a8c6e8;margin-bottom:12px">
+  Arahkan kamera ke QR Code kartu customer.
+ </p>
+
+ <div id="qrReader" style="width:100%;max-width:450px;margin:auto"></div>
+
+ <button
+  class="delete-btn"
+  onclick="stopCustomerScanner()"
+ >
+  TUTUP KAMERA
+ </button>
+
+ <div id="scanCustomerResult" style="margin-top:15px"></div>
+</section>
+
 <!-- ADMIN: TAMBAH CUSTOMER -->
 <section id="adminAddPanel" class="panel admin-only">
  <h3>➕ TAMBAH CUSTOMER BARU</h3>
@@ -687,26 +707,6 @@ select option{background:#091323;color:white}
  >
 
  <div id="customerList" class="customer-list"></div>
-</section>
-
-<!-- SCANNER CUSTOMER -->
-<section id="barcodeScanPanel" class="panel admin-only" style="display:none">
- <h3>📷 SCAN KARTU CUSTOMER</h3>
-
- <p style="color:#a8c6e8;margin-bottom:12px">
-  Arahkan kamera ke QR Code kartu customer.
- </p>
-
- <div id="qrReader" style="width:100%;max-width:450px;margin:auto"></div>
-
- <button
-  class="delete-btn"
-  onclick="stopCustomerScanner()"
- >
-  TUTUP KAMERA
- </button>
-
- <div id="scanCustomerResult" style="margin-top:15px"></div>
 </section>
 
 <!-- LEADERBOARD -->
