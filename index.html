@@ -1,1 +1,2018 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RENTAL PS YAZID BARA GAMING</title>
 
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#080d18;
+ color:white;
+ min-height:100vh;
+}
+
+.container{max-width:1100px;margin:auto;padding:24px}
+
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:10px;
+ padding:12px 16px;
+ font-weight:bold;
+}
+
+button:hover{filter:brightness(1.15)}
+
+input,select{
+ width:100%;
+ padding:13px;
+ background:#091323;
+ border:1px solid #314968;
+ border-radius:10px;
+ color:white;
+ margin:8px 0;
+}
+
+select option{background:#091323;color:white}
+
+/* INTRO */
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:radial-gradient(circle,#12366b,#050914 70%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ transition:opacity 1s,visibility 1s;
+}
+
+#intro.hide{opacity:0;visibility:hidden}
+
+.intro-logo{
+ text-align:center;
+ animation:floating 3s infinite ease-in-out;
+}
+
+.intro-logo h1{
+ font-size:clamp(35px,8vw,80px);
+ color:white;
+ letter-spacing:4px;
+ text-shadow:0 0 15px #1685ff,0 0 45px #1685ff;
+ animation:rotating 5s infinite ease-in-out;
+}
+
+.intro-logo p{
+ color:#70bdff;
+ letter-spacing:6px;
+ margin-top:15px;
+}
+
+.loading{
+ width:200px;
+ height:5px;
+ background:#26344c;
+ margin-top:45px;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+.loading span{
+ display:block;
+ height:100%;
+ width:0;
+ background:#1685ff;
+ animation:load 3s forwards;
+}
+
+@keyframes floating{
+ 50%{transform:translateY(-18px)}
+}
+
+@keyframes rotating{
+ 50%{transform:perspective(600px) rotateY(15deg)}
+}
+
+@keyframes load{
+ to{width:100%}
+}
+
+/* HEADER */
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:25px;
+}
+
+.brand{font-size:24px;font-weight:900}
+.brand span{color:#2794ff}
+
+.admin-button{
+ background:#183c69;
+ color:white;
+ border:1px solid #348bdf;
+}
+
+.logout-button{
+ background:#53202a;
+ color:#ffabb4;
+}
+
+/* CONTENT */
+.hero{
+ background:linear-gradient(120deg,#12356c,#101b32);
+ border:1px solid #244b7c;
+ border-radius:18px;
+ padding:28px;
+ margin-bottom:20px;
+}
+
+.hero h1{font-size:30px;margin-bottom:10px}
+.hero p{color:#b7cce8;line-height:1.6}
+
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+ margin-bottom:20px;
+}
+
+.stat-card,.panel,.leaderboard{
+ background:#111c30;
+ border:1px solid #263b59;
+ border-radius:15px;
+ padding:20px;
+ margin-bottom:20px;
+}
+
+.stat-card small{color:#91a6c3}
+
+.stat-card h2{
+ color:#43a5ff;
+ font-size:30px;
+ margin-top:10px;
+}
+
+.panel h3,.leaderboard h3{margin-bottom:16px}
+
+.add-btn{
+ width:100%;
+ background:#1678ec;
+ color:white;
+}
+
+.customer-list{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+
+.customer{
+ background:#0b1729;
+ border:1px solid #2b405f;
+ border-radius:13px;
+ padding:17px;
+ cursor:pointer;
+}
+
+.customer:hover{border-color:#2794ff}
+
+.customer strong{
+ display:block;
+ margin-bottom:10px;
+}
+
+.customer small{
+ color:#48aaff;
+ font-weight:bold;
+}
+
+.empty{
+ color:#8293ab;
+ text-align:center;
+ padding:25px;
+ grid-column:1/-1;
+}
+
+/* ANNOUNCEMENT */
+.announcement{
+ background:linear-gradient(120deg,#713f12,#422006);
+ border:1px solid #e9a23b;
+ border-radius:15px;
+ padding:22px;
+ margin-bottom:22px;
+}
+
+.announcement h3{
+ color:#fbbf24;
+ margin-bottom:12px;
+}
+
+.announcement .reward{
+ font-size:30px;
+ font-weight:900;
+ margin:10px 0;
+}
+
+.announcement p{
+ color:#fde68a;
+ line-height:1.6;
+}
+
+/* LEADERBOARD */
+.rank-item{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ background:#0b1729;
+ padding:15px;
+ border-radius:12px;
+ margin-bottom:10px;
+ border:1px solid #263b59;
+}
+
+.rank-left{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.rank-number{font-size:23px}
+.rank-name{font-weight:bold}
+
+.rank-sub{
+ font-size:12px;
+ color:#8da4c2;
+ margin-top:5px;
+}
+
+.rank-points{
+ color:#48aaff;
+ font-weight:bold;
+ text-align:right;
+}
+
+/* ADMIN */
+.admin-only{display:none}
+
+.exchange-admin{
+ background:linear-gradient(135deg,#102b4d,#101c30);
+ border:1px solid #2874b8;
+ border-radius:15px;
+ padding:22px;
+ margin-bottom:20px;
+}
+
+.exchange-admin h3{
+ color:#54b5ff;
+ margin-bottom:15px;
+}
+
+.exchange-info{
+ color:#4ade80;
+ margin:12px 0;
+ font-weight:bold;
+ line-height:1.5;
+}
+
+.exchange-btn{
+ width:100%;
+ background:#15803d;
+ color:white;
+ margin-top:8px;
+}
+
+.history-item{
+ padding:13px;
+ border-bottom:1px solid #263b59;
+ color:#cbd5e1;
+ font-size:13px;
+ line-height:1.7;
+}
+
+/* DETAIL */
+#detailPanel{display:none}
+
+.back-btn{
+ background:#253750;
+ color:white;
+ margin-bottom:15px;
+}
+
+.point-display{
+ text-align:center;
+ padding:25px;
+ background:linear-gradient(135deg,#102c53,#0c1930);
+ border:1px solid #28548b;
+ border-radius:16px;
+ margin:20px 0;
+}
+
+.point-display h1{
+ font-size:55px;
+ color:#42a5ff;
+ margin:10px 0;
+}
+
+.point-buttons{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin:18px 0;
+}
+
+.point-buttons button{
+ background:#153b68;
+ color:#70bcff;
+ border:1px solid #2862a1;
+ font-size:18px;
+ padding:17px 5px;
+}
+
+.delete-btn{
+ background:#571e2b;
+ color:#ff9ba8;
+ width:100%;
+ margin-top:12px;
+}
+
+/* LOGIN */
+#loginModal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000b;
+ z-index:10000;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.login-box{
+ background:#111c30;
+ border:1px solid #348bdf;
+ border-radius:18px;
+ padding:25px;
+ width:100%;
+ max-width:380px;
+}
+
+.login-box h2{margin-bottom:10px}
+
+.login-box p{
+ color:#91a6c3;
+ margin-bottom:15px;
+ font-size:14px;
+}
+
+.login-actions{
+ display:flex;
+ gap:10px;
+}
+
+.login-actions button{flex:1}
+
+.cancel-btn{
+ background:#253750;
+ color:white;
+}
+
+.login-error{
+ color:#ff7373;
+ font-size:13px;
+ margin-bottom:10px;
+ display:none;
+}
+
+.footer{
+ text-align:center;
+ color:#64748b;
+ padding:25px;
+ font-size:12px;
+}
+
+@media(max-width:600px){
+ .container{padding:15px}
+ .customer-list{grid-template-columns:1fr}
+ .hero h1{font-size:25px}
+ .stats{gap:10px}
+ .stat-card{padding:15px}
+}
+
+/* LOGO GAME BERTERBANGAN */
+#gameBackground{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:0;
+}
+
+.floating-game-logo{
+ position:absolute;
+ width:75px;
+ height:75px;
+ object-fit:contain;
+ opacity:.16;
+ animation:floatLogo linear infinite;
+ filter:drop-shadow(0 0 10px #1685ff);
+}
+
+@keyframes floatLogo{
+ 0%{
+  transform:translateY(110vh) rotate(0deg);
+ }
+ 100%{
+  transform:translateY(-150px) rotate(360deg);
+ }
+}
+
+/* Konten tetap di atas logo */
+.container{
+ position:relative;
+ z-index:1;
+
+ /* AUTO SCROLL CONTROL */
+#autoScrollControl {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 9998;
+  width: 230px;
+  padding: 15px;
+  background: #111c30;
+  border: 1px solid #348bdf;
+  border-radius: 14px;
+  box-shadow: 0 0 15px #0008;
+}
+
+#autoScrollControl h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #54b5ff;
+}
+
+#autoScrollControl input {
+  width: 100%;
+  margin: 10px 0;
+}
+
+#autoScrollControl button {
+  width: 100%;
+  background: #1678ec;
+  color: white;
+  margin-top: 5px;
+}
+
+#scrollSpeedLabel {
+  color: #70bcff;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  #autoScrollControl {
+    width: 190px;
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
+/* CATATAN SIMPAN JAM CUSTOMER */
+.saved-hours-panel {
+  background: linear-gradient(135deg,#183b2c,#10251f);
+  border: 1px solid #26965d;
+  border-radius: 15px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.saved-hours-panel h3 {
+  color: #65e6a0;
+  margin-bottom: 15px;
+}
+
+.saved-hours-panel button {
+  background: #16834c;
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.saved-hour-item {
+  background: #0b1729;
+  border: 1px solid #28513d;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+.saved-hour-item strong {
+  color: #65e6a0;
+}
+
+.saved-hour-item .delete-saved {
+  background: #571e2b;
+  color: #ffabb4;
+  width: auto;
+  padding: 8px 12px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+    <div id="gameBackground"></div>
+
+<!-- INTRO -->
+<div id="intro">
+ <div class="intro-logo">
+  <h1>RENTAL PS YAZID BARA </h1>
+  <p>PLAY • FUN • REPEAT</p>
+ </div>
+ <div class="loading"><span></span></div>
+</div>
+
+<div class="container">
+
+<!-- HEADER -->
+<header class="topbar">
+ <div class="brand">RENTAL PS <span>YAZID BARA GAMING</span></div>
+
+ <div>
+  <button class="admin-button" id="adminButton" onclick="showLogin()">MODE ADMIN</button>
+  <button class="logout-button" id="logoutButton" onclick="logout()" style="display:none">LOGOUT</button>
+ </div>
+</header>
+
+<!-- ANNOUNCEMENT -->
+<section class="announcement">
+ <h3>📢 ANNOUNCEMENT</h3>
+ <div class="reward">KLASEMEN REWARD SEMENTARA!!!</div>
+ <p>Kumpulkan Jam Bemain Sebanyak Mungkin Untuk Mendapatkan REWARD</p>
+ <P>Daftarkan SEGERA!!! Nama Anda Ke Admin Kami</P>
+</section>
+
+<section id="adminStats" class="stats admin-only">
+  <div class="stat-card">
+    <small>TOTAL CUSTOMER</small>
+    <h2 id="totalCustomers">0</h2>
+  </div>
+
+  <div class="stat-card">
+    <small>TOTAL JAM BERMAIN CUSTOMER</small>
+    <h2 id="totalHours">0</h2>
+  </div>
+</section>
+
+<!-- SCANNER CUSTOMER -->
+<section id="barcodeScanPanel" class="panel admin-only" style="display:none">
+ <h3>📷 SCAN KARTU CUSTOMER</h3>
+
+ <p style="color:#a8c6e8;margin-bottom:12px">
+  Arahkan kamera ke QR Code kartu customer.
+ </p>
+
+ <div id="qrReader" style="width:100%;max-width:450px;margin:auto"></div>
+
+ <button
+  class="delete-btn"
+  onclick="stopCustomerScanner()"
+ >
+  TUTUP KAMERA
+ </button>
+
+ <div id="scanCustomerResult" style="margin-top:15px"></div>
+</section>
+
+<!-- ADMIN: TAMBAH CUSTOMER -->
+<section id="adminAddPanel" class="panel admin-only">
+ <h3>➕ TAMBAH CUSTOMER BARU</h3>
+
+ <input id="newCustomerName" placeholder="Nama customer">
+
+ <input
+  id="newCustomerCode"
+  placeholder="Kode custom, contoh YB001"
+  style="text-transform:uppercase"
+ >
+
+ <button class="add-btn" onclick="addCustomer()">
+  TAMBAH CUSTOMER
+ </button>
+</section>
+
+<!-- DETAIL CUSTOMER -->
+<section id="detailPanel" class="panel">
+
+ <button class="back-btn" onclick="backToList()">← KEMBALI</button>
+
+ <h2 id="detailName">Nama Customer</h2>
+
+<div class="point-display">
+  <small>TOTAL JAM BERMAIN</small>
+  <h1 id="detailPoints">0</h1>
+  <small>JAM</small>
+</div>
+
+<div id="detailAdminControls" class="admin-only">
+  <div class="panel">
+ <h3>🔖 KODE CUSTOMER</h3>
+
+ <p id="detailCustomerCode" style="color:#54b5ff;font-size:25px;font-weight:bold">
+  -
+ </p>
+
+ <div id="customerQrCode"
+  style="background:white;padding:12px;width:max-content;max-width:100%;margin:15px auto">
+ </div>
+
+ <input
+  id="editCustomerCode"
+  placeholder="Ubah kode customer"
+  style="text-transform:uppercase"
+ >
+
+ <button class="add-btn" onclick="saveCustomerCode()">
+  SIMPAN KODE CUSTOMER
+ </button>
+</div>
+
+ <button class="add-btn" onclick="addScannedHours()">
+  TAMBAH JAM CUSTOMER
+ </button>
+</div>
+
+  <h3>➕ INPUT JAM BERMAIN</h3>
+
+  <input
+    id="customPoints"
+    type="number"
+    min="0.5"
+    step="0.5"
+    placeholder="Masukkan jumlah jam"
+  >
+
+  <button class="add-btn" onclick="addCustomPoints()">
+    TAMBAH JAM BERMAIN
+  </button>
+
+  <button class="delete-btn" onclick="deleteCustomer()">
+    HAPUS CUSTOMER
+  </button>
+</div>
+
+<p id="publicNotice" style="color:#91a6c3;text-align:center;margin-top:15px">
+  Hanya admin yang dapat mengubah jam bermain customer.
+</p>
+
+ <!-- KONTROL ADMIN -->
+ <div id="detailAdminControls" class="admin-only">
+
+  <h3>➕ TAMBAH POIN CUSTOMER</h3>
+
+  <div class="point-buttons">
+   <button onclick="addPoints(10)">+10</button>
+   <button onclick="addPoints(20)">+20</button>
+   <button onclick="addPoints(50)">+50</button>
+  </div>
+
+  <input
+   id="customPoints"
+   type="number"
+   min="1"
+   placeholder="Jumlah poin lainnya"
+  >
+
+  <button class="add-btn" onclick="addCustomPoints()">
+   TAMBAH POIN
+  </button>
+
+  <button class="delete-btn" onclick="deleteCustomer()">
+   HAPUS CUSTOMER
+  </button>
+
+ </div>
+
+ <p id="publicNotice" style="color:#91a6c3;text-align:center;margin-top:15px">
+  Hanya admin yang dapat mengubah poin customer.
+ </p>
+
+</section>
+
+<button
+ class="add-btn"
+ onclick="startCustomerScanner()"
+ style="margin-bottom:20px"
+>
+ 📷 SCAN CUSTOMER
+</button>
+
+<!-- ADMIN: input jam main -->
+<section id="adminExchangePanel" class="exchange-admin admin-only">
+  <h3>🎮 INPUT JAM BERMAIN CUSTOMER</h3>
+
+  <label for="exchangeCustomer">Pilih Customer</label>
+  <select id="exchangeCustomer">
+    <option value="">-- Pilih Customer --</option>
+  </select>
+
+  <label for="exchangeAmount">Jumlah Jam Bermain</label>
+  <input
+    id="exchangeAmount"
+    type="number"
+    min="0.5"
+    step="0.5"
+    placeholder="Contoh: 2"
+    oninput="updateExchangePreview()"
+  >
+
+  <div id="exchangePreview" class="exchange-info">
+    Pilih customer terlebih dahulu.
+  </div>
+
+  <button class="exchange-btn" onclick="exchangePoints()">
+    SIMPAN JAM BERMAIN
+  </button>
+
+  <div style="margin-top:22px">
+    <h3>📜 RIWAYAT JAM BERMAIN</h3>
+    <div id="exchangeHistory"></div>
+  </div>
+</section>
+
+<!-- CATATAN SIMPAN JAM CUSTOMER -->
+<section id="savedHoursPanel" class="saved-hours-panel admin-only">
+
+  <h3>🕒 CATATAN SIMPAN JAM CUSTOMER</h3>
+
+  <p style="color:#b7d9c5;font-size:14px;margin-bottom:12px">
+    Catat jam customer yang ingin disimpan untuk digunakan besok.
+  </p>
+
+  <label>Pilih Customer</label>
+  <select id="savedHoursCustomer">
+    <option value="">-- Pilih Customer --</option>
+  </select>
+
+  <label>Jumlah Jam yang Disimpan</label>
+  <input
+    type="number"
+    id="savedHoursAmount"
+    min="0.1"
+    step="0.1"
+    placeholder="Contoh: 2"
+  >
+
+  <label>Catatan Tambahan</label>
+  <input
+    type="text"
+    id="savedHoursNote"
+    placeholder="Contoh: Digunakan besok sore"
+  >
+
+  <button onclick="saveCustomerHours()">
+    💾 SIMPAN CATATAN
+  </button>
+
+  <div style="margin-top:22px">
+    <h3>📋 DAFTAR JAM CUSTOMER YANG DISIMPAN</h3>
+    <div id="savedHoursList"></div>
+  </div>
+
+</section>
+
+<!-- DAFTAR CUSTOMER -->
+<section id="listPanel" class="panel admin-only">
+ <h3>👥 DAFTAR CUSTOMER</h3>
+
+ <input
+  id="searchInput"
+  placeholder="Cari nama customer..."
+  oninput="renderCustomers()"
+ >
+
+ <div id="customerList" class="customer-list"></div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="leaderboard">
+ <h3>🏆 LEADERBOARD JAM BERMAIN TERBANYAK!!!</h3>
+ <div id="leaderboardList"></div>
+</section>
+
+<div class="footer">
+ RENTAL PS YB • CUSTOMER LOYALTY SYSTEM
+</div>
+
+</div>
+
+<!-- LOGIN ADMIN -->
+<div id="loginModal">
+
+ <div class="login-box">
+
+  <h2>🔐 LOGIN ADMIN</h2>
+
+  <p>Masuk menggunakan akun Admin Firebase.</p>
+
+  <input
+   id="adminEmail"
+   type="email"
+   placeholder="Email admin"
+   autocomplete="username"
+   onkeydown="if(event.key==='Enter')loginAdmin()"
+  >
+
+  <input
+   id="adminPassword"
+   type="password"
+   placeholder="Password admin"
+   autocomplete="current-password"
+   onkeydown="if(event.key==='Enter')loginAdmin()"
+  >
+
+  <div id="loginError" class="login-error">
+   Password salah. Coba lagi.
+  </div>
+
+  <div class="login-actions">
+   <button class="cancel-btn" onclick="closeLogin()">BATAL</button>
+   <button class="admin-button" onclick="loginAdmin()">MASUK</button>
+  </div>
+
+ </div>
+
+</div>
+
+<!-- FIREBASE SDK (compat agar cocok dengan script website ini) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<div id="autoScrollControl">
+  <h3>📜 AUTO SCROLL</h3>
+
+  <label id="scrollSpeedLabel">Kecepatan: 1.0</label>
+
+  <input
+    type="range"
+    id="scrollSpeed"
+    min="0.2"
+    max="10"
+    step="0.1"
+    value="1"
+  >
+
+  <button id="scrollToggle" onclick="toggleAutoScroll()">
+    ▶ MULAI AUTO SCROLL
+  </button>
+</div>
+
+<script>
+
+/* KONFIGURASI FIREBASE */
+const firebaseConfig = {
+ apiKey: "AIzaSyDSqDKJYg40_mUr6skQ8Y0KAgdBhaXOslo",
+ authDomain: "rental-poin-ps.firebaseapp.com",
+ databaseURL: "https://rental-poin-ps-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "rental-poin-ps",
+ storageBucket: "rental-poin-ps.firebasestorage.app",
+ messagingSenderId: "897309429668",
+ appId: "1:897309429668:web:1a2970e5fba451a8e4bb31",
+ measurementId: "G-K6TDB3LF49"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const database = firebase.database();
+const dataRef = database.ref("rentalPSYB");
+const ADMIN_UID = "5TFANLjFH3W3LV6f0PB9Utz81FJ3";
+
+/* DATA LAMA DI HP INI DISIMPAN SEMENTARA UNTUK DIPINDAHKAN */
+const legacyCustomers = JSON.parse(localStorage.getItem("customers") || "[]");
+const legacyExchangeHistory = JSON.parse(localStorage.getItem("exchangeHistory") || "[]");
+
+let customers = [];
+let exchangeHistory = [];
+let isAdmin = false;
+let selectedCustomerId = null;
+let databaseReady = false;
+
+/* AMBIL DATA ONLINE DAN SINKRONKAN SEMUA PERANGKAT */
+dataRef.on("value", (snapshot) => {
+ const data = snapshot.val() || {};
+ customers = Array.isArray(data.customers) ? data.customers : [];
+ exchangeHistory = Array.isArray(data.exchangeHistory) ? data.exchangeHistory : [];
+ databaseReady = true;
+ renderAll();
+ if (selectedCustomerId !== null) updateDetail();
+}, (error) => {
+ console.error("Firebase read error:", error);
+ alert("Gagal membaca database: " + error.message);
+});
+
+/* INTRO */
+window.addEventListener("load",()=>{
+ setTimeout(()=>{
+  const intro=document.getElementById("intro");
+  if(intro)intro.classList.add("hide");
+ },3200);
+});
+
+/* SIMPAN KE FIREBASE */
+async function saveData(){
+ if(!isAdmin || !databaseReady){
+  alert("Database belum siap atau kamu belum login sebagai Admin.");
+  return false;
+ }
+ try{
+  await dataRef.set({customers: customers, exchangeHistory: exchangeHistory});
+  localStorage.setItem("customers", JSON.stringify(customers));
+  localStorage.setItem("exchangeHistory", JSON.stringify(exchangeHistory));
+  return true;
+ }catch(error){
+  console.error("Firebase write error:", error);
+  alert("Gagal menyimpan ke database: " + error.message);
+  return false;
+ }
+}
+
+/* PINDAHKAN DATA LAMA DARI HP ADMIN JIKA DATABASE MASIH KOSONG */
+async function migrateOldDataIfNeeded(){
+ try{
+  const snapshot = await dataRef.once("value");
+  const onlineData = snapshot.val();
+  const onlineHasData = onlineData && (
+   (Array.isArray(onlineData.customers) && onlineData.customers.length > 0) ||
+   (Array.isArray(onlineData.exchangeHistory) && onlineData.exchangeHistory.length > 0)
+  );
+  if(onlineHasData){
+   alert("Database online sudah berisi data. Data lama di perangkat ini tidak ditimpa.");
+   return;
+  }
+  if(legacyCustomers.length === 0 && legacyExchangeHistory.length === 0) return;
+  const confirmed = confirm(
+   "Database online masih kosong. Pindahkan " + legacyCustomers.length +
+   " customer dan " + legacyExchangeHistory.length +
+   " riwayat dari perangkat ini ke Firebase?"
+  );
+  if(!confirmed) return;
+  await dataRef.set({customers: legacyCustomers, exchangeHistory: legacyExchangeHistory});
+  localStorage.setItem("customers", JSON.stringify(legacyCustomers));
+  localStorage.setItem("exchangeHistory", JSON.stringify(legacyExchangeHistory));
+  alert("Berhasil! Data lama sudah dipindahkan ke database online.");
+ }catch(error){
+  console.error("Migration error:", error);
+  alert("Gagal memindahkan data lama: " + error.message);
+ }
+}
+
+/* LOGIN FIREBASE */
+function showLogin(){
+ document.getElementById("loginModal").style.display="flex";
+ document.getElementById("adminEmail").value="";
+ document.getElementById("adminPassword").value="";
+ const errorBox=document.getElementById("loginError");
+ errorBox.textContent="Login gagal. Periksa email dan password.";
+ errorBox.style.display="none";
+ document.getElementById("adminEmail").focus();
+}
+
+function closeLogin(){
+ const modal=document.getElementById("loginModal");
+ if(modal)modal.style.display="none";
+}
+
+async function loginAdmin(){
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ const errorBox=document.getElementById("loginError");
+ errorBox.style.display="none";
+ if(!email || !password){
+  errorBox.textContent="Masukkan email dan password Admin.";
+  errorBox.style.display="block";
+  return;
+ }
+ try{
+  const credential=await auth.signInWithEmailAndPassword(email,password);
+  if(!credential.user || credential.user.uid!==ADMIN_UID){
+   await auth.signOut();
+   throw new Error("Akun ini tidak memiliki hak Admin.");
+  }
+  isAdmin=true;
+  closeLogin();
+  updateMode();
+  await migrateOldDataIfNeeded();
+  alert("Login Admin berhasil!");
+ }catch(error){
+  console.error("Login error:",error);
+  errorBox.textContent="Login gagal: "+error.message;
+  errorBox.style.display="block";
+ }
+}
+
+async function logout(){
+ try{await auth.signOut();}
+ catch(error){alert("Gagal logout: "+error.message);}
+ isAdmin=false;
+ selectedCustomerId=null;
+ document.getElementById("detailPanel").style.display="none";
+ document.getElementById("listPanel").style.display="block";
+ updateMode();
+}
+
+auth.onAuthStateChanged((user)=>{
+ isAdmin=!!user && user.uid===ADMIN_UID;
+ if(user && !isAdmin){
+  auth.signOut();
+  alert("Akun ini tidak memiliki hak Admin.");
+ }
+ updateMode();
+});
+
+/* MODE ADMIN */
+function updateMode(){
+
+ document.getElementById("adminButton").style.display=
+  isAdmin?"none":"inline-block";
+
+ document.getElementById("logoutButton").style.display=
+  isAdmin?"inline-block":"none";
+
+ document.getElementById("adminAddPanel").style.display=
+  isAdmin?"block":"none";
+
+  document.getElementById("savedHoursPanel").style.display =
+  isAdmin ? "block" : "none";
+
+ document.getElementById("adminExchangePanel").style.display=
+  isAdmin?"block":"none";
+
+ document.getElementById("detailAdminControls").style.display=
+  (isAdmin && selectedCustomerId!==null)?"block":"none";
+
+ document.getElementById("publicNotice").style.display=
+  isAdmin?"none":"block";
+
+  document.getElementById("adminStats").style.display =
+    isAdmin ? "grid" : "none";
+
+document.getElementById("listPanel").style.display =
+    isAdmin ? "block" : "none";
+
+ if(isAdmin){
+  renderExchangeCustomerOptions();
+  renderExchangeHistory();
+
+  // Statistik hanya terlihat oleh Admin
+document.getElementById("adminStats").style.display =
+ isAdmin ? "grid" : "none";
+
+// Daftar customer hanya terlihat oleh Admin
+document.getElementById("listPanel").style.display =
+ isAdmin ? "block" : "none";
+
+ }
+
+}
+
+/* QR CODE CUSTOMER */
+
+function renderCustomerQRCode(){
+
+ const customer=customers.find(c=>
+  String(c.id)===String(selectedCustomerId)
+ );
+
+ if(!customer)return;
+
+ const code=customer.code||"";
+
+ document.getElementById("detailCustomerCode").textContent=
+  code||"BELUM ADA KODE";
+
+ document.getElementById("editCustomerCode").value=code;
+
+ const qrBox=document.getElementById("customerQrCode");
+
+ qrBox.innerHTML="";
+
+ if(code && typeof QRCode!=="undefined"){
+  new QRCode(qrBox,{
+   text:code,
+   width:180,
+   height:180,
+   correctLevel:QRCode.CorrectLevel.H
+  });
+ }
+
+}
+
+/* SIMPAN KODE CUSTOM */
+
+async function saveCustomerCode(){
+
+ if(!isAdmin)return;
+
+ const customer=customers.find(c=>
+  String(c.id)===String(selectedCustomerId)
+ );
+
+ if(!customer)return;
+
+ const code=document.getElementById("editCustomerCode")
+  .value.trim().toUpperCase();
+
+ if(!code){
+  alert("Kode tidak boleh kosong!");
+  return;
+ }
+
+ const duplicate=customers.some(c=>
+  String(c.id)!==String(customer.id) &&
+  (c.code||"").toUpperCase()===code
+ );
+
+ if(duplicate){
+  alert("Kode tersebut sudah digunakan customer lain!");
+  return;
+ }
+
+ customer.code=code;
+
+ const saved=await saveData();
+
+ if(saved){
+  renderCustomerQRCode();
+  renderAll();
+  alert("Kode customer berhasil disimpan!");
+ }
+
+}
+
+/* TAMBAH CUSTOMER */
+async function addCustomer(){
+
+ if(!isAdmin)return;
+
+ const nameInput=document.getElementById("newCustomerName");
+ const codeInput=document.getElementById("newCustomerCode");
+
+ const name=nameInput.value.trim();
+ const code=codeInput.value.trim().toUpperCase();
+
+ if(!name){
+  alert("Masukkan nama customer!");
+  return;
+ }
+
+ if(!code){
+  alert("Masukkan kode customer!");
+  return;
+ }
+
+ if(customers.some(c=>c.name.toLowerCase()===name.toLowerCase())){
+  alert("Nama customer sudah terdaftar!");
+  return;
+ }
+
+ if(customers.some(c=>(c.code||"").toUpperCase()===code)){
+  alert("Kode customer sudah digunakan!");
+  return;
+ }
+
+ customers.push({
+  id:Date.now().toString()+Math.random().toString(16).slice(2),
+  name:name,
+  code:code,
+  points:0
+ });
+
+ nameInput.value="";
+ codeInput.value="";
+
+ const saved=await saveData();
+
+ if(saved){
+  renderAll();
+  alert("Customer berhasil ditambahkan!");
+ }
+
+}
+
+
+/* TAMPILKAN CUSTOMER */
+function renderCustomers() {
+  const list = document.getElementById("customerList");
+  const query = document.getElementById("searchInput").value.toLowerCase();
+
+  const filtered = customers.filter(c =>
+    c.name.toLowerCase().includes(query)
+  );
+
+  list.innerHTML = "";
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty">Belum ada customer.</div>';
+    return;
+  }
+
+  filtered.forEach(customer => {
+    const card = document.createElement("div");
+    card.className = "customer";
+
+    const name = document.createElement("strong");
+    name.textContent = customer.name;
+
+    const hours = document.createElement("small");
+    hours.textContent = (Number(customer.hours) || 0) + " JAM BERMAIN";
+
+    card.append(name, hours);
+    card.onclick = () => openCustomer(customer.id);
+
+    list.appendChild(card);
+  });
+}
+
+
+/* BUKA DETAIL */
+function openCustomer(id) {
+  selectedCustomerId = id;
+
+  document.getElementById("listPanel").style.display = "none";
+  document.getElementById("detailPanel").style.display = "block";
+
+  updateDetail();
+  renderCustomerQRCode();
+}
+
+/* SCANNER QR CUSTOMER */
+
+let customerScanner=null;
+let scannerRunning=false;
+
+async function startCustomerScanner(){
+
+ if(!isAdmin)return;
+
+ const panel=document.getElementById("barcodeScanPanel");
+ panel.style.display="block";
+
+ document.getElementById("scanCustomerResult").innerHTML="";
+
+ if(scannerRunning)return;
+
+ try{
+
+  customerScanner=new Html5Qrcode("qrReader");
+
+  await customerScanner.start(
+   {facingMode:"environment"},
+   {
+    fps:10,
+    qrbox:{width:250,height:250}
+   },
+   async(decodedText)=>{
+
+    const code=decodedText.trim().toUpperCase();
+
+    const customer=customers.find(c=>
+     (c.code||"").toUpperCase()===code
+    );
+
+    if(!customer){
+     document.getElementById("scanCustomerResult").innerHTML=
+      "<p style='color:#ff7777'>Customer dengan kode "+code+" tidak ditemukan.</p>";
+     return;
+    }
+
+    await stopCustomerScanner();
+
+    selectedCustomerId=customer.id;
+
+    document.getElementById("listPanel").style.display="none";
+    document.getElementById("detailPanel").style.display="block";
+    document.getElementById("barcodeScanPanel").style.display="none";
+
+    updateDetail();
+
+    document.getElementById("scanCustomerResult").innerHTML=
+     "<p>Customer ditemukan: "+customer.name+"</p>";
+
+   }
+  );
+
+  async function addScannedHours(){
+
+ if(!isAdmin)return;
+
+ const customer=customers.find(c=>
+  String(c.id)===String(selectedCustomerId)
+ );
+
+ if(!customer)return;
+
+ const hours=Number(document.getElementById("scanAddHours").value);
+
+ if(!Number.isInteger(hours)||hours<=0){
+  alert("Masukkan jumlah jam yang valid!");
+  return;
+ }
+
+ if(!confirm("Tambahkan "+hours+" jam untuk "+customer.name+"?"))return;
+
+ customer.points+=hours*10;
+
+ const saved=await saveData();
+
+ if(saved){
+
+  document.getElementById("scanAddHours").value="";
+
+  updateDetail();
+  renderAll();
+
+  alert("Berhasil menambahkan "+hours+" jam bermain!");
+
+ }
+
+}
+
+  scannerRunning=true;
+
+ }catch(error){
+
+  alert("Kamera gagal dibuka: "+error);
+
+ }
+
+}
+
+async function stopCustomerScanner(){
+
+ if(customerScanner && scannerRunning){
+
+  try{
+   await customerScanner.stop();
+   await customerScanner.clear();
+  }catch(error){
+   console.log(error);
+  }
+
+ }
+
+ customerScanner=null;
+ scannerRunning=false;
+
+ document.getElementById("barcodeScanPanel").style.display="none";
+
+}
+
+/* UPDATE DETAIL */
+function updateDetail() {
+  const customer = customers.find(c =>
+    String(c.id) === String(selectedCustomerId)
+  );
+
+  if (!customer) return;
+
+  document.getElementById("detailName").textContent = customer.name;
+  document.getElementById("detailPoints").textContent =
+    Number(customer.hours) || 0;
+
+  document.getElementById("detailAdminControls").style.display =
+    isAdmin ? "block" : "none";
+
+  document.getElementById("publicNotice").style.display =
+    isAdmin ? "none" : "block";
+}
+
+
+/* KEMBALI */
+function backToList() {
+  selectedCustomerId = null;
+
+  document.getElementById("detailPanel").style.display = "none";
+  document.getElementById("listPanel").style.display =
+    isAdmin ? "block" : "none";
+}
+
+
+/* TAMBAH JAM BERMAIN */
+async function addPoints(amount) {
+  if (!isAdmin) return;
+
+  const customer = customers.find(c =>
+    String(c.id) === String(selectedCustomerId)
+  );
+
+  if (!customer) return;
+
+  customer.hours = (Number(customer.hours) || 0) + Number(amount);
+
+  await saveData();
+  updateDetail();
+  renderAll();
+}
+
+
+/* INPUT JAM BEBAS */
+async function addCustomPoints() {
+  if (!isAdmin) return;
+
+  const input = document.getElementById("customPoints");
+  const amount = Number(input.value);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Masukkan jumlah jam yang valid.");
+    return;
+  }
+
+  await addPoints(amount);
+  input.value = "";
+}
+
+
+/* HAPUS CUSTOMER DAN RIWAYAT */
+async function deleteCustomer() {
+  if (!isAdmin) return;
+
+  const customer = customers.find(c =>
+    String(c.id) === String(selectedCustomerId)
+  );
+
+  if (!customer) return;
+
+  if (!confirm(
+    "Yakin ingin menghapus " + customer.name +
+    " beserta seluruh riwayat jam bermainnya?"
+  )) return;
+
+  customers = customers.filter(c =>
+    String(c.id) !== String(customer.id)
+  );
+
+  exchangeHistory = exchangeHistory.filter(record =>
+    String(record.customerId) !== String(customer.id)
+  );
+
+  await saveData();
+
+  backToList();
+  renderAll();
+
+  alert("Customer berhasil dihapus!");
+}
+
+
+/* DROPDOWN CUSTOMER */
+function renderExchangeCustomerOptions() {
+  const select = document.getElementById("exchangeCustomer");
+  const previous = String(select.value || "");
+
+  select.innerHTML = "";
+
+  const defaultOption = document.createElement("option");
+  defaultOption.value = "";
+  defaultOption.textContent = "-- Pilih Customer --";
+  select.appendChild(defaultOption);
+
+  customers.forEach(customer => {
+    const option = document.createElement("option");
+
+    option.value = String(customer.id);
+    option.textContent = customer.name +
+      " (" + (Number(customer.hours) || 0) + " jam)";
+
+    select.appendChild(option);
+  });
+
+  if (customers.some(c => String(c.id) === previous)) {
+    select.value = previous;
+  }
+
+  updateExchangePreview();
+}
+
+
+/* PREVIEW JAM */
+function updateExchangePreview() {
+  const customerId = String(
+    document.getElementById("exchangeCustomer").value || ""
+  );
+
+  const amountInput = document.getElementById("exchangeAmount");
+  const amount = Number(amountInput.value);
+
+  const customer = customers.find(c =>
+    String(c.id) === customerId
+  );
+
+  const preview = document.getElementById("exchangePreview");
+
+  if (!customer) {
+    preview.textContent = "Pilih customer terlebih dahulu.";
+    return;
+  }
+
+  if (!amountInput.value) {
+    preview.textContent =
+      "Total jam bermain saat ini: " +
+      (Number(customer.hours) || 0) + " jam.";
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    preview.textContent = "Masukkan jumlah jam yang valid.";
+    return;
+  }
+
+  preview.textContent =
+    "Saldo sekarang: " + (Number(customer.hours) || 0) +
+    " jam. Setelah input: " +
+    ((Number(customer.hours) || 0) + amount) + " jam.";
+}
+
+
+/* SIMPAN JAM BERMAIN */
+async function exchangePoints() {
+  if (!isAdmin) {
+    alert("Hanya admin yang dapat menginput jam bermain.");
+    return;
+  }
+
+  const customerId = String(
+    document.getElementById("exchangeCustomer").value || ""
+  );
+
+  const amountInput = document.getElementById("exchangeAmount");
+  const amount = Number(amountInput.value);
+
+  const customer = customers.find(c =>
+    String(c.id) === customerId
+  );
+
+  if (!customer) {
+    alert("Pilih customer terlebih dahulu.");
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Masukkan jumlah jam yang valid.");
+    return;
+  }
+
+  if (!confirm(
+    "Tambahkan " + amount + " jam bermain untuk " +
+    customer.name + "?"
+  )) return;
+
+  customer.hours = (Number(customer.hours) || 0) + amount;
+
+  exchangeHistory.push({
+    id: Date.now().toString() + Math.random().toString(16).slice(2),
+    customerId: String(customer.id),
+    customerName: customer.name,
+    hours: amount,
+    date: new Date().toLocaleString("id-ID")
+  });
+
+  amountInput.value = "";
+
+  const saved = await saveData();
+
+  if (!saved) return;
+
+  renderAll();
+  renderExchangeCustomerOptions();
+  renderExchangeHistory();
+
+  alert("Berhasil menambahkan " + amount + " jam bermain!");
+}
+
+
+/* RIWAYAT JAM BERMAIN */
+function renderExchangeHistory() {
+  const box = document.getElementById("exchangeHistory");
+
+  if (!box) return;
+
+  box.innerHTML = "";
+
+  const records = [...exchangeHistory].reverse();
+
+  if (records.length === 0) {
+    box.innerHTML =
+      '<div class="empty">Belum ada riwayat jam bermain.</div>';
+    return;
+  }
+
+  records.forEach(record => {
+    const item = document.createElement("div");
+    item.className = "history-item";
+
+    item.textContent =
+      record.date + " — " + record.customerName +
+      " mendapatkan " + record.hours + " jam bermain.";
+
+    box.appendChild(item);
+  });
+}
+
+/* CATATAN SIMPAN JAM CUSTOMER */
+
+function renderSavedHoursCustomerOptions() {
+  const select = document.getElementById("savedHoursCustomer");
+  if (!select) return;
+
+  const previous = select.value;
+
+  select.innerHTML =
+    '<option value="">-- Pilih Customer --</option>';
+
+  customers.forEach(customer => {
+    const option = document.createElement("option");
+    option.value = String(customer.id);
+    option.textContent = customer.name;
+    select.appendChild(option);
+  });
+
+  if (customers.some(c => String(c.id) === previous)) {
+    select.value = previous;
+  }
+}
+
+async function saveCustomerHours() {
+  if (!isAdmin) {
+    alert("Hanya Admin yang dapat menyimpan catatan.");
+    return;
+  }
+
+  const customerId =
+    document.getElementById("savedHoursCustomer").value;
+
+  const amount =
+    Number(document.getElementById("savedHoursAmount").value);
+
+  const note =
+    document.getElementById("savedHoursNote").value.trim();
+
+  const customer = customers.find(c =>
+    String(c.id) === String(customerId)
+  );
+
+  if (!customer) {
+    alert("Pilih customer terlebih dahulu.");
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Masukkan jumlah jam yang valid.");
+    return;
+  }
+
+  if (!customer.savedHourNotes) {
+    customer.savedHourNotes = [];
+  }
+
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  customer.savedHourNotes.push({
+    id: Date.now().toString() +
+      Math.random().toString(16).slice(2),
+    amount: amount,
+    note: note,
+    targetDate: tomorrow.toLocaleDateString("id-ID"),
+    createdAt: new Date().toLocaleString("id-ID")
+  });
+
+  const saved = await saveData();
+
+  if (!saved) return;
+
+  document.getElementById("savedHoursAmount").value = "";
+  document.getElementById("savedHoursNote").value = "";
+
+  renderSavedHoursList();
+
+  alert(
+    "Catatan berhasil disimpan untuk besok!\n" +
+    customer.name + " — " + amount + " jam."
+  );
+}
+
+function renderSavedHoursList() {
+  const box = document.getElementById("savedHoursList");
+  if (!box) return;
+
+  box.innerHTML = "";
+
+  const records = [];
+
+  customers.forEach(customer => {
+    (customer.savedHourNotes || []).forEach(record => {
+      records.push({
+        customerId: customer.id,
+        customerName: customer.name,
+        ...record
+      });
+    });
+  });
+
+  records.reverse();
+
+  if (records.length === 0) {
+    box.innerHTML =
+      '<div class="empty">Belum ada catatan jam yang disimpan.</div>';
+    return;
+  }
+
+  records.forEach(record => {
+    const item = document.createElement("div");
+    item.className = "saved-hour-item";
+
+    const title = document.createElement("strong");
+    title.textContent = record.customerName;
+
+    const amount = document.createElement("div");
+    amount.textContent = "Jam disimpan: " + record.amount + " jam";
+
+    const date = document.createElement("div");
+    date.textContent = "Untuk tanggal: " + record.targetDate;
+
+    const note = document.createElement("div");
+    note.textContent = "Catatan: " + (record.note || "-");
+
+    const created = document.createElement("small");
+    created.style.color = "#91a6c3";
+    created.textContent = "Dicatat: " + record.createdAt;
+
+    const remove = document.createElement("button");
+    remove.className = "delete-saved";
+    remove.textContent = "HAPUS CATATAN";
+    remove.onclick = () => deleteSavedHourNote(
+      record.customerId,
+      record.id
+    );
+
+    item.append(title, amount, date, note, created);
+
+    if (isAdmin) item.appendChild(remove);
+
+    box.appendChild(item);
+  });
+}
+
+async function deleteSavedHourNote(customerId, noteId) {
+  if (!isAdmin) return;
+
+  const customer = customers.find(c =>
+    String(c.id) === String(customerId)
+  );
+
+  if (!customer) return;
+
+  if (!confirm("Yakin ingin menghapus catatan ini?")) return;
+
+  customer.savedHourNotes =
+    (customer.savedHourNotes || []).filter(record =>
+      String(record.id) !== String(noteId)
+    );
+
+  const saved = await saveData();
+
+  if (saved) renderSavedHoursList();
+}
+
+
+/* LEADERBOARD */
+function renderLeaderboard() {
+  const box = document.getElementById("leaderboardList");
+  box.innerHTML = "";
+
+  const ranking = customers
+    .map(customer => ({
+      name: customer.name,
+      hours: Number(customer.hours) || 0
+    }))
+    .sort((a, b) => b.hours - a.hours);
+
+  if (ranking.length === 0) {
+    box.innerHTML =
+      '<div class="empty">Belum ada customer.</div>';
+    return;
+  }
+
+  ranking.forEach((person, index) => {
+    const row = document.createElement("div");
+    row.className = "rank-item";
+
+    const left = document.createElement("div");
+    left.className = "rank-left";
+
+    const medal = document.createElement("div");
+    medal.className = "rank-number";
+    medal.textContent =
+      ["🥇", "🥈", "🥉"][index] || ("#" + (index + 1));
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("div");
+    name.className = "rank-name";
+    name.textContent = person.name;
+
+    const sub = document.createElement("div");
+    sub.className = "rank-sub";
+    sub.textContent = "Total jam bermain";
+
+    info.append(name, sub);
+    left.append(medal, info);
+
+    const hours = document.createElement("div");
+    hours.className = "rank-points";
+    hours.textContent = person.hours + " JAM";
+
+    row.append(left, hours);
+    box.appendChild(row);
+  });
+}
+
+
+/* STATISTIK */
+function renderStats() {
+  document.getElementById("totalCustomers").textContent =
+    customers.length;
+
+  document.getElementById("totalHours").textContent =
+    customers.reduce((sum, c) =>
+      sum + (Number(c.hours) || 0), 0
+    ).toLocaleString("id-ID");
+}
+
+
+/* RENDER SEMUA */
+function renderAll(){
+
+ renderCustomers();
+ renderStats();
+ renderLeaderboard();
+
+ if(isAdmin){
+  renderExchangeCustomerOptions();
+  renderExchangeHistory();
+  renderSavedHoursCustomerOptions();
+  renderSavedHoursList();
+ }
+
+}
+
+/* LOGO GAME MELAYANG */
+
+const GAME_LOGOS = [
+ "https://static.vecteezy.com/system/resources/previews/027/127/502/non_2x/grand-theft-auto-gta-v-logo-grand-theft-auto-gta-v-icon-transparent-free-png.png",
+ "https://banner2.cleanpng.com/20180202/ahw/av2k4jsu6.webp",
+ "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRm57XdbWrjmK7gRvIXJc3SERiOy_C5upsjmsdkdF4fqg&s=10",
+ "https://img.lazcdn.com/g/ff/kf/Sdcefcd236f0347e8bd016fbc97475c0fL.jpg_720x720q80.jpg",
+ "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNiwXf2eYqPZKqVRk_WcuiwTxOhqXoWPqmmysS8RQzLQ&s=10",
+ "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUowB54uKfhOVonqrFfkw0Iveky4zH6CoXOULgruPdZw&s=10",
+ "https://filebroker-cdn.lazada.co.id/kf/S28964f747c5c4089aaf4a655da779ca10.jpg",
+ "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDRk6EQUKcDxh7Twh8dPvFgY-_CcAzJ5zOzsGnYdG2bw&s=10"
+];
+
+function createFloatingLogos(){
+
+ const background=document.getElementById("gameBackground");
+
+ if(!background)return;
+
+ background.innerHTML="";
+
+ for(let i=0;i<18;i++){
+
+  const logo=document.createElement("img");
+
+  logo.className="floating-game-logo";
+
+  logo.src=GAME_LOGOS[i%GAME_LOGOS.length];
+
+  logo.style.left=Math.random()*100+"%";
+
+  logo.style.animationDuration=(12+Math.random()*18)+"s";
+
+  logo.style.animationDelay=(-Math.random()*25)+"s";
+
+  logo.style.width=(45+Math.random()*45)+"px";
+
+  background.appendChild(logo);
+
+ }
+
+}
+
+createFloatingLogos();
+
+/* JALANKAN WEBSITE */
+renderAll();
+updateMode();
+
+/* AUTO SCROLL SYSTEM */
+
+let autoScrollActive = false;
+let autoScrollSpeed = 1;
+let autoScrollAnimation = null;
+let lastScrollTime = 0;
+let scrollDirection = 1; // 1 = turun, -1 = naik
+
+let speedSlider;
+let speedLabel;
+let scrollButton;
+
+window.addEventListener("DOMContentLoaded", function () {
+  speedSlider = document.getElementById("scrollSpeed");
+  speedLabel = document.getElementById("scrollSpeedLabel");
+  scrollButton = document.getElementById("scrollToggle");
+
+  if (speedSlider && speedLabel) {
+    speedSlider.addEventListener("input", function () {
+      autoScrollSpeed = Number(this.value);
+      speedLabel.textContent =
+        "Kecepatan: " + autoScrollSpeed.toFixed(1);
+    });
+  }
+});
+
+if (speedSlider) {
+  speedSlider.addEventListener("input", function () {
+    autoScrollSpeed = Number(this.value);
+    speedLabel.textContent = "Kecepatan: " + autoScrollSpeed.toFixed(1);
+  });
+}
+
+function toggleAutoScroll() {
+  if (!scrollButton) {
+    console.error("Tombol auto-scroll tidak ditemukan!");
+    return;
+  }
+
+  autoScrollActive = !autoScrollActive;
+
+  if (autoScrollActive) {
+    scrollButton.textContent = "⏸ JEDA AUTO SCROLL";
+    lastScrollTime = 0;
+    autoScrollAnimation = requestAnimationFrame(autoScrollLoop);
+  } else {
+    scrollButton.textContent = "▶ MULAI AUTO SCROLL";
+    cancelAnimationFrame(autoScrollAnimation);
+  }
+}
+
+function autoScrollLoop(timestamp) {
+  if (!autoScrollActive) return;
+
+  if (!lastScrollTime) lastScrollTime = timestamp;
+
+  const deltaTime = Math.min(timestamp - lastScrollTime, 50);
+  lastScrollTime = timestamp;
+
+  const maxScroll =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const distance = autoScrollSpeed * deltaTime * 0.06;
+
+  if (scrollDirection === 1) {
+    window.scrollBy(0, distance);
+
+    if (window.scrollY >= maxScroll - 1) {
+      scrollDirection = -1;
+    }
+  } else {
+    window.scrollBy(0, -distance);
+
+    if (window.scrollY <= 1) {
+      scrollDirection = 1;
+    }
+  }
+
+  autoScrollAnimation = requestAnimationFrame(autoScrollLoop);
+}
+
+</script>
+
+</body>
+</html>
