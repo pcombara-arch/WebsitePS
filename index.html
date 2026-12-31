@@ -529,6 +529,14 @@ select option{background:#091323;color:white}
 
 }
 
+
+.main-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 22px}
+.main-navigation button{min-height:54px;background:linear-gradient(135deg,#173b63,#10243d);border:1px solid #32618d;color:#eaf5ff;border-radius:12px;font-weight:700;padding:12px 8px}
+.app-page{display:none!important}
+.app-page.active{display:block!important}
+#detailPanel.active{display:block!important}
+@media(min-width:700px){.main-navigation{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
 
@@ -558,14 +566,23 @@ select option{background:#091323;color:white}
 </header>
 
 <!-- ANNOUNCEMENT -->
-<section class="announcement">
+<section class="announcement app-page active" data-app-page="dashboard">
  <h3>📢 ANNOUNCEMENT</h3>
  <div class="reward">KLASEMEN REWARD SEMENTARA!!!</div>
  <p>Kumpulkan Jam Bemain Sebanyak Mungkin Untuk Mendapatkan REWARD</p>
  <P>Daftarkan SEGERA!!! Nama Anda Ke Admin Kami</P>
 </section>
 
-<section id="adminStats" class="stats admin-only">
+<nav id="mainNavigation" class="main-navigation admin-only" aria-label="Menu utama">
+ <button onclick="showPage('dashboard')">🏠 Dashboard</button>
+ <button onclick="showPage('add')">➕ Tambah Customer</button>
+ <button onclick="showPage('hours')">⏱️ Input Jam</button>
+ <button onclick="openScannerPage()">📷 Scan Customer</button>
+ <button onclick="showPage('customers')">👥 Daftar Customer</button>
+ <button onclick="showPage('saved')">🔖 Simpan Jam</button>
+</nav>
+
+<section id="adminStats" class="stats admin-only app-page" data-app-page="dashboard">
   <div class="stat-card">
     <small>TOTAL CUSTOMER</small>
     <h2 id="totalCustomers">0</h2>
@@ -578,7 +595,7 @@ select option{background:#091323;color:white}
 </section>
 
 <!-- SCANNER CUSTOMER -->
-<section id="barcodeScanPanel" class="panel admin-only" style="display:none">
+<section id="barcodeScanPanel" class="panel admin-only app-page" data-app-page="scan" style="display:none">
  <h3>📷 SCAN KARTU CUSTOMER</h3>
 
  <p style="color:#a8c6e8;margin-bottom:12px">
@@ -598,7 +615,7 @@ select option{background:#091323;color:white}
 </section>
 
 <!-- ADMIN: TAMBAH CUSTOMER -->
-<section id="adminAddPanel" class="panel admin-only">
+<section id="adminAddPanel" class="panel admin-only app-page" data-app-page="add">
  <h3>➕ TAMBAH CUSTOMER BARU</h3>
 
  <input id="newCustomerName" placeholder="Nama customer">
@@ -615,117 +632,38 @@ select option{background:#091323;color:white}
 </section>
 
 <!-- DETAIL CUSTOMER -->
-<section id="detailPanel" class="panel">
-
- <button class="back-btn" onclick="backToList()">← KEMBALI</button>
-
+<section id="detailPanel" class="panel app-page" data-app-page="detail">
+ <button class="back-btn" onclick="showPage('customers')">← KEMBALI KE DAFTAR</button>
  <h2 id="detailName">Nama Customer</h2>
-
-<div class="point-display">
+ <div class="point-display">
   <small>TOTAL JAM BERMAIN</small>
   <h1 id="detailPoints">0</h1>
   <small>JAM</small>
-</div>
-
-<div id="detailAdminControls" class="admin-only">
-  <div class="panel">
- <h3>🔖 KODE CUSTOMER</h3>
-
- <p id="detailCustomerCode" style="color:#54b5ff;font-size:25px;font-weight:bold">
-  -
- </p>
-
- <div id="customerQrCode"
-  style="background:white;padding:12px;width:max-content;max-width:100%;margin:15px auto">
  </div>
-
- <input
-  id="editCustomerCode"
-  placeholder="Ubah kode customer"
-  style="text-transform:uppercase"
- >
-
- <button class="add-btn" onclick="saveCustomerCode()">
-  SIMPAN KODE CUSTOMER
- </button>
-</div>
-
- <button class="add-btn" onclick="addScannedHours()">
-  TAMBAH JAM CUSTOMER
- </button>
-</div>
-
-  <h3>➕ INPUT JAM BERMAIN</h3>
-
-  <input
-    id="customPoints"
-    type="number"
-    min="0.5"
-    step="0.5"
-    placeholder="Masukkan jumlah jam"
-  >
-
-  <button class="add-btn" onclick="addCustomPoints()">
-    TAMBAH JAM BERMAIN
-  </button>
-
-  <button class="delete-btn" onclick="deleteCustomer()">
-    HAPUS CUSTOMER
-  </button>
-</div>
-
-<p id="publicNotice" style="color:#91a6c3;text-align:center;margin-top:15px">
-  Hanya admin yang dapat mengubah jam bermain customer.
-</p>
-
- <!-- KONTROL ADMIN -->
  <div id="detailAdminControls" class="admin-only">
-
-  <h3>➕ TAMBAH POIN CUSTOMER</h3>
-
-  <div class="point-buttons">
-   <button onclick="addPoints(10)">+10</button>
-   <button onclick="addPoints(20)">+20</button>
-   <button onclick="addPoints(50)">+50</button>
+  <div class="panel">
+   <h3>🔖 KODE CUSTOMER</h3>
+   <p id="detailCustomerCode" style="color:#54b5ff;font-size:25px;font-weight:bold">-</p>
+   <div id="customerQrCode" style="background:white;padding:12px;width:max-content;max-width:100%;margin:15px auto"></div>
+   <input id="editCustomerCode" placeholder="Ubah kode customer" style="text-transform:uppercase">
+   <button class="add-btn" onclick="saveCustomerCode()">SIMPAN KODE CUSTOMER</button>
   </div>
-
-  <input
-   id="customPoints"
-   type="number"
-   min="1"
-   placeholder="Jumlah poin lainnya"
-  >
-
-  <button class="add-btn" onclick="addCustomPoints()">
-   TAMBAH POIN
-  </button>
-
-  <button class="delete-btn" onclick="deleteCustomer()">
-   HAPUS CUSTOMER
-  </button>
-
+  <h3>➕ INPUT JAM BERMAIN</h3>
+  <input id="customPoints" type="number" min="0.5" step="0.5" placeholder="Masukkan jumlah jam">
+  <button class="add-btn" onclick="addCustomPoints()">TAMBAH JAM BERMAIN</button>
+  <button class="delete-btn" onclick="deleteCustomer()">HAPUS CUSTOMER</button>
  </div>
-
- <p id="publicNotice" style="color:#91a6c3;text-align:center;margin-top:15px">
-  Hanya admin yang dapat mengubah poin customer.
- </p>
-
+ <p id="publicNotice" style="color:#91a6c3;text-align:center;margin-top:15px">Hanya admin yang dapat mengubah jam bermain customer.</p>
 </section>
 
-<button
- class="add-btn"
- onclick="startCustomerScanner()"
- style="margin-bottom:20px"
->
- 📷 SCAN CUSTOMER
-</button>
-
 <!-- ADMIN: input jam main -->
-<section id="adminExchangePanel" class="exchange-admin admin-only">
+<section id="adminExchangePanel" class="exchange-admin admin-only app-page" data-app-page="hours">
   <h3>🎮 INPUT JAM BERMAIN CUSTOMER</h3>
 
+  <label>Customer hasil scan</label>
+  <input id="scanSelectedCustomerName" type="text" placeholder="Belum ada customer dipilih" readonly>
   <label for="exchangeCustomer">Pilih Customer</label>
-  <select id="exchangeCustomer">
+  <select id="exchangeCustomer" onchange="syncSelectedCustomerName();updateExchangePreview()">
     <option value="">-- Pilih Customer --</option>
   </select>
 
@@ -754,7 +692,7 @@ select option{background:#091323;color:white}
 </section>
 
 <!-- CATATAN SIMPAN JAM CUSTOMER -->
-<section id="savedHoursPanel" class="saved-hours-panel admin-only">
+<section id="savedHoursPanel" class="saved-hours-panel admin-only app-page" data-app-page="saved">
 
   <h3>🕒 CATATAN SIMPAN JAM CUSTOMER</h3>
 
@@ -795,7 +733,7 @@ select option{background:#091323;color:white}
 </section>
 
 <!-- DAFTAR CUSTOMER -->
-<section id="listPanel" class="panel admin-only">
+<section id="listPanel" class="panel admin-only app-page" data-app-page="customers">
  <h3>👥 DAFTAR CUSTOMER</h3>
 
  <input
@@ -808,7 +746,7 @@ select option{background:#091323;color:white}
 </section>
 
 <!-- LEADERBOARD -->
-<section class="leaderboard">
+<section class="leaderboard app-page" data-app-page="dashboard">
  <h3>🏆 LEADERBOARD JAM BERMAIN TERBANYAK!!!</h3>
  <div id="leaderboardList"></div>
 </section>
@@ -916,7 +854,7 @@ let databaseReady = false;
 /* AMBIL DATA ONLINE DAN SINKRONKAN SEMUA PERANGKAT */
 dataRef.on("value", (snapshot) => {
  const data = snapshot.val() || {};
- customers = Array.isArray(data.customers) ? data.customers : [];
+ customers = Array.isArray(data.customers) ? data.customers.map(c=>({...c,hours:Number(c.hours ?? ((Number(c.points)||0)/10))||0})) : [];
  exchangeHistory = Array.isArray(data.exchangeHistory) ? data.exchangeHistory : [];
  databaseReady = true;
  renderAll();
@@ -925,6 +863,18 @@ dataRef.on("value", (snapshot) => {
  console.error("Firebase read error:", error);
  alert("Gagal membaca database: " + error.message);
 });
+
+/* NAVIGASI HALAMAN */
+function showPage(page){
+ document.querySelectorAll("[data-app-page]").forEach(el=>{
+  el.classList.toggle("active",el.dataset.appPage===page);
+ });
+ if(page==="customers") renderCustomers();
+ if(page==="hours") updateExchangePreview();
+ if(page==="saved") renderSavedHoursList();
+ if(page==="dashboard") renderAll();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
 
 /* INTRO */
 window.addEventListener("load",()=>{
@@ -1047,48 +997,16 @@ auth.onAuthStateChanged((user)=>{
 
 /* MODE ADMIN */
 function updateMode(){
-
- document.getElementById("adminButton").style.display=
-  isAdmin?"none":"inline-block";
-
- document.getElementById("logoutButton").style.display=
-  isAdmin?"inline-block":"none";
-
- document.getElementById("adminAddPanel").style.display=
-  isAdmin?"block":"none";
-
-  document.getElementById("savedHoursPanel").style.display =
-  isAdmin ? "block" : "none";
-
- document.getElementById("adminExchangePanel").style.display=
-  isAdmin?"block":"none";
-
- document.getElementById("detailAdminControls").style.display=
-  (isAdmin && selectedCustomerId!==null)?"block":"none";
-
- document.getElementById("publicNotice").style.display=
-  isAdmin?"none":"block";
-
-  document.getElementById("adminStats").style.display =
-    isAdmin ? "grid" : "none";
-
-document.getElementById("listPanel").style.display =
-    isAdmin ? "block" : "none";
-
- if(isAdmin){
-  renderExchangeCustomerOptions();
-  renderExchangeHistory();
-
-  // Statistik hanya terlihat oleh Admin
-document.getElementById("adminStats").style.display =
- isAdmin ? "grid" : "none";
-
-// Daftar customer hanya terlihat oleh Admin
-document.getElementById("listPanel").style.display =
- isAdmin ? "block" : "none";
-
- }
-
+ document.getElementById("adminButton").style.display=isAdmin?"none":"inline-block";
+ document.getElementById("logoutButton").style.display=isAdmin?"inline-block":"none";
+ document.querySelectorAll(".admin-only").forEach(el=>{
+  if(el.id==="barcodeScanPanel") return;
+  el.style.display=isAdmin?(el.classList.contains("main-navigation")?"grid":"block"):"none";
+ });
+ document.getElementById("detailAdminControls").style.display=(isAdmin&&selectedCustomerId!==null)?"block":"none";
+ document.getElementById("publicNotice").style.display=isAdmin?"none":"block";
+ if(isAdmin){renderExchangeCustomerOptions();renderExchangeHistory();renderSavedHoursCustomerOptions();renderSavedHoursList();showPage("dashboard");}
+ else {showPage("dashboard");}
 }
 
 /* QR CODE CUSTOMER */
@@ -1167,59 +1085,33 @@ async function saveCustomerCode(){
 
 /* TAMBAH CUSTOMER */
 async function addCustomer(){
-
- if(!isAdmin)return;
-
+ if(!isAdmin){ alert("Login sebagai Admin terlebih dahulu."); return; }
+ if(!databaseReady){ alert("Database masih dimuat. Coba lagi sebentar."); return; }
  const nameInput=document.getElementById("newCustomerName");
  const codeInput=document.getElementById("newCustomerCode");
-
  const name=nameInput.value.trim();
  const code=codeInput.value.trim().toUpperCase();
-
- if(!name){
-  alert("Masukkan nama customer!");
-  return;
- }
-
- if(!code){
-  alert("Masukkan kode customer!");
-  return;
- }
-
- if(customers.some(c=>c.name.toLowerCase()===name.toLowerCase())){
-  alert("Nama customer sudah terdaftar!");
-  return;
- }
-
- if(customers.some(c=>(c.code||"").toUpperCase()===code)){
-  alert("Kode customer sudah digunakan!");
-  return;
- }
-
- customers.push({
-  id:Date.now().toString()+Math.random().toString(16).slice(2),
-  name:name,
-  code:code,
-  points:0
- });
-
- nameInput.value="";
- codeInput.value="";
-
+ if(!name){alert("Masukkan nama customer!");return;}
+ if(!code){alert("Masukkan kode customer!");return;}
+ if(customers.some(c=>(c.name||"").toLowerCase()===name.toLowerCase())){alert("Nama customer sudah terdaftar!");return;}
+ if(customers.some(c=>(c.code||"").toUpperCase()===code)){alert("Kode customer sudah digunakan!");return;}
+ const newCustomer={id:Date.now().toString()+Math.random().toString(16).slice(2),name,code,hours:0};
+ customers.push(newCustomer);
  const saved=await saveData();
-
- if(saved){
-  renderAll();
-  alert("Customer berhasil ditambahkan!");
- }
-
+ if(!saved){customers=customers.filter(c=>String(c.id)!==String(newCustomer.id));return;}
+ nameInput.value=""; codeInput.value="";
+ renderAll();
+ renderExchangeCustomerOptions();
+ document.getElementById("exchangeCustomer").value=String(newCustomer.id);
+ document.getElementById("scanSelectedCustomerName").value=newCustomer.name;
+ alert("Customer berhasil ditambahkan dan tersimpan!");
+ showPage("customers");
 }
-
 
 /* TAMPILKAN CUSTOMER */
 function renderCustomers() {
   const list = document.getElementById("customerList");
-  const query = document.getElementById("searchInput").value.toLowerCase();
+  const query = (document.getElementById("searchInput")?.value || "").toLowerCase();
 
   const filtered = customers.filter(c =>
     c.name.toLowerCase().includes(query)
@@ -1255,7 +1147,7 @@ function openCustomer(id) {
   selectedCustomerId = id;
 
   document.getElementById("listPanel").style.display = "none";
-  document.getElementById("detailPanel").style.display = "block";
+  showPage("detail");
 
   updateDetail();
   renderCustomerQRCode();
@@ -1267,100 +1159,40 @@ let customerScanner=null;
 let scannerRunning=false;
 
 async function startCustomerScanner(){
-
- if(!isAdmin)return;
-
+ if(!isAdmin){ alert("Login sebagai Admin terlebih dahulu."); return; }
  const panel=document.getElementById("barcodeScanPanel");
  panel.style.display="block";
-
- document.getElementById("scanCustomerResult").innerHTML="";
-
+ document.getElementById("scanCustomerResult").textContent="";
  if(scannerRunning)return;
-
  try{
-
   customerScanner=new Html5Qrcode("qrReader");
-
-  await customerScanner.start(
-   {facingMode:"environment"},
-   {
-    fps:10,
-    qrbox:{width:250,height:250}
-   },
-   async(decodedText)=>{
-
-    const code=decodedText.trim().toUpperCase();
-
-    const customer=customers.find(c=>
-     (c.code||"").toUpperCase()===code
-    );
-
-    if(!customer){
-     document.getElementById("scanCustomerResult").innerHTML=
-      "<p style='color:#ff7777'>Customer dengan kode "+code+" tidak ditemukan.</p>";
-     return;
-    }
-
-    await stopCustomerScanner();
-
-    selectedCustomerId=customer.id;
-
-    document.getElementById("listPanel").style.display="none";
-    document.getElementById("detailPanel").style.display="block";
-    document.getElementById("barcodeScanPanel").style.display="none";
-
-    updateDetail();
-
-    document.getElementById("scanCustomerResult").innerHTML=
-     "<p>Customer ditemukan: "+customer.name+"</p>";
-
-   }
-  );
-
-  async function addScannedHours(){
-
- if(!isAdmin)return;
-
- const customer=customers.find(c=>
-  String(c.id)===String(selectedCustomerId)
- );
-
- if(!customer)return;
-
- const hours=Number(document.getElementById("scanAddHours").value);
-
- if(!Number.isInteger(hours)||hours<=0){
-  alert("Masukkan jumlah jam yang valid!");
-  return;
+  await customerScanner.start({facingMode:"environment"},{fps:10,qrbox:{width:250,height:250}},async(decodedText)=>{
+   const code=decodedText.trim().toUpperCase();
+   const customer=customers.find(c=>(c.code||"").trim().toUpperCase()===code);
+   if(!customer){ document.getElementById("scanCustomerResult").textContent="Customer dengan kode "+code+" tidak ditemukan."; return; }
+   await stopCustomerScanner();
+   const select=document.getElementById("exchangeCustomer");
+   select.value=String(customer.id);
+   document.getElementById("scanSelectedCustomerName").value=customer.name;
+   document.getElementById("scanCustomerResult").textContent="Customer ditemukan: "+customer.name;
+   showPage("hours");
+   updateExchangePreview();
+  });
+  scannerRunning=true;
+ }catch(error){
+  console.error("Scanner error:",error);
+  alert("Kamera gagal dibuka: "+(error.message||error));
  }
-
- if(!confirm("Tambahkan "+hours+" jam untuk "+customer.name+"?"))return;
-
- customer.points+=hours*10;
-
- const saved=await saveData();
-
- if(saved){
-
-  document.getElementById("scanAddHours").value="";
-
-  updateDetail();
-  renderAll();
-
-  alert("Berhasil menambahkan "+hours+" jam bermain!");
-
- }
-
 }
 
-  scannerRunning=true;
+function openScannerPage(){
+ if(!isAdmin)return;
+ showPage("scan");
+ startCustomerScanner();
+}
 
- }catch(error){
-
-  alert("Kamera gagal dibuka: "+error);
-
- }
-
+function addScannedHours(){
+ showPage("hours");
 }
 
 async function stopCustomerScanner(){
@@ -1392,6 +1224,7 @@ function updateDetail() {
   if (!customer) return;
 
   document.getElementById("detailName").textContent = customer.name;
+  renderCustomerQRCode();
   document.getElementById("detailPoints").textContent =
     Number(customer.hours) || 0;
 
@@ -1406,10 +1239,7 @@ function updateDetail() {
 /* KEMBALI */
 function backToList() {
   selectedCustomerId = null;
-
-  document.getElementById("detailPanel").style.display = "none";
-  document.getElementById("listPanel").style.display =
-    isAdmin ? "block" : "none";
+  showPage("customers");
 }
 
 
@@ -1506,9 +1336,16 @@ function renderExchangeCustomerOptions() {
     select.value = previous;
   }
 
+  syncSelectedCustomerName();
   updateExchangePreview();
 }
 
+
+function syncSelectedCustomerName(){
+ const id=String(document.getElementById("exchangeCustomer").value||"");
+ const c=customers.find(x=>String(x.id)===id);
+ document.getElementById("scanSelectedCustomerName").value=c?c.name:"";
+}
 
 /* PREVIEW JAM */
 function updateExchangePreview() {
